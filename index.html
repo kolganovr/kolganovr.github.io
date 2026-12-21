@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роман Колганов, AI-инженер</title>
+<meta name="description" content="Делаю AI-агентов и инструменты для них: Telegram-бот для соцсетей, Mokido для Figma, Halfword для набора текста без интернета.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css?v=2">
+<script>
+/* Класс ставится до первой отрисовки, чтобы готовый экран не мигнул перед сценой.
+   Без JS, при reduced-motion, по ссылке на секцию и при возврате "назад" сразу виден финал. */
+(function () {
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (location.hash || (nav && nav.type === 'back_forward')) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var root = document.documentElement;
+  root.classList.add('scene');
+  setTimeout(function () { if (!window.sceneStarted) root.classList.remove('scene'); }, 4000);
+})();
+</script>
+<script src="js/hero.js" defer></script>
+<script src="js/demo.js?v=3" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="top-name" href="./">Роман Колганов</a>
+  <nav class="top-nav" aria-label="Разделы">
+    <a href="#projects">Проекты</a>
+    <a href="#about">Обо мне</a>
+    <a href="#stack">Стек</a>
+    <a href="#contacts">Контакты</a>
+    <a href="https://github.com/kolganovr">GitHub</a>
+  </nav>
+  <a class="btn btn-secondary btn-small top-cv" href="Kolganov_Roman_AI_engineer_RU.pdf">Резюме (PDF)</a>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <p class="hero-role t-headline-sm" data-part="role">AI-инженер</p>
+
+    <div class="note" data-part="note" aria-hidden="true">
+      <p class="note-name">Роман</p>
+      <p class="note-text">Собери первый экран портфолио</p>
+    </div>
+
+    <div class="title" data-part="title">
+      <h1 class="t-display"><span class="ln"><span class="ch">Делаю </span><span class="ch">AI-агентов</span></span> <span class="ln"><span class="ch">и инструменты </span><span class="ch">для них</span></span></h1>
+      <div class="frame" aria-hidden="true">
+        <i class="knob tl"></i><i class="knob tr"></i><i class="knob bl"></i><i class="knob br"></i>
+        <span class="size"></span>
+      </div>
+      <div class="agent" aria-hidden="true">
+        <svg width="22" height="24" viewBox="0 0 22 24"><path d="M1 1 L20 10.5 L11.5 13.2 L7.8 22 Z"/></svg>
+        <span>AI-агент</span>
+      </div>
+    </div>
+
+    <p class="hero-lead t-body-lg" data-part="lead">Telegram-бот, который готовит соцсети заказчика, сервер, через который AI рисует в Figma, и подсказки при наборе текста без интернета.</p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" data-part="btn1" href="https://t.me/kolganovr">Написать в Telegram</a>
+      <a class="btn btn-secondary" data-part="btn2" href="https://github.com/kolganovr">GitHub</a>
+    </div>
+  </section>
+  <section class="section" id="projects" aria-labelledby="h-projects">
+    <h2 class="t-headline-sm" id="h-projects">Проекты</h2>
+      <article class="project">
+        <header class="project-head">
+          <p class="project-type t-body-sm">Коммерческий проект, работает у заказчика</p>
+          <h3 class="t-headline-md">SMM-агент для образовательного центра</h3>
+        </header>
+        <div class="demo chat" id="chat">
+          <div class="chat-head"><span class="chat-ava" aria-hidden="true">Б</span><p class="chat-who"><b>Бот для соцсетей</b><span class="chat-status">бот</span></p><p class="chat-demo">демо, ответы заготовлены</p></div>
+          <div class="chat-log" role="log" aria-label="Переписка с ботом" tabindex="0">
+            <div class="msg tail"><p class="msg-meta">Пост на 6 марта, Telegram</p><p><b>Весенний набор в группы</b></p><p>Новые группы стартуют 10 марта. В группе до восьми человек, так что каждому хватит внимания преподавателя. Первое занятие пробное: можно прийти и посмотреть, подходит ли формат</p></div>
+          </div>        </div>
+        <div class="project-text">
+          <p class="t-body-lg">Telegram-бот составляет план постов на месяц, пишет тексты под три соцсети и рисует обложки. Человек утверждает каждый шаг, а его правки бот запоминает как правила.</p>
+          <dl class="facts">
+            <div><dt>Проверка</dt><dd>552 автотеста, покрытие веток 96,6%</dd></div>
+            <div><dt>Стек</dt><dd>n8n, Python, Gemini, Playwright</dd></div>
+          </dl>
+          <p class="links"><span class="soon">Подробнее о проекте <small>скоро</small></span></p>
+        </div>
+      </article>
+      <article class="project">
+        <header class="project-head">
+          <p class="project-type t-body-sm">Открытый код, npm и официальный каталог MCP</p>
+          <h3 class="t-headline-md">Mokido</h3>
+        </header>
+        <div class="demo demo-video">
+          <video src="video/mokido.mp4" poster="img/mokido.jpg" width="1548" height="1162" muted loop playsinline controls preload="none" aria-label="Человек просит собрать первый экран лендинга. AI-агент рисует его в Figma, делает скриншот, замечает разорванное слово в заголовке и сам исправляет. 38 секунд от просьбы до готового экрана"></video>
+          <button class="demo-toggle" type="button" hidden>Пауза</button>
+        </div>
+        <div class="project-text">
+          <p class="t-body-lg">Даёт AI-агенту рисовать в открытом файле Figma и проверять себя по скриншоту. Работает на бесплатном тарифе.</p>
+          <dl class="facts">
+            <div><dt>Проверка</dt><dd>На своём стенде в октябре агент стал тратить вдвое меньше вызовов модели</dd></div>
+            <div><dt>Стек</dt><dd>Node.js, MCP, Figma Plugin API, WebSocket</dd></div>
+          </dl>
+          <p class="links"><a href="mokido.html">Подробнее о проекте</a><a href="https://github.com/kolganovr/mokido">GitHub</a><a href="https://www.npmjs.com/package/mokido">npm</a></p>
+        </div>
+      </article>
+      <article class="project">
+        <header class="project-head">
+          <p class="project-type t-body-sm">Открытый код, локальная нейросеть</p>
+          <h3 class="t-headline-md">Halfword</h3>
+        </header>
+        <div class="demo demo-video">
+          <video src="video/halfword.mp4" poster="img/halfword_poster.jpg" width="1548" height="1162" muted loop playsinline controls preload="none" aria-label="Человек печатает русский текст с английскими словами и не переключает язык: Halfword меняет раскладку сам и по Tab дописывает слова. 97 нажатий вместо 158"></video>
+          <button class="demo-toggle" type="button" hidden>Пауза</button>
+        </div>
+        <div class="project-text">
+          <p class="t-body-lg">Подсказывает слова в любой программе Windows, как клавиатура телефона. Работает без интернета на слабом ноутбуке.</p>
+          <dl class="facts">
+            <div><dt>Проверка</dt><dd>Экономит 11-16% нажатий на тестовых текстах</dd></div>
+            <div><dt>Стек</dt><dd>Python, Rust, llama.cpp, LightGBM</dd></div>
+          </dl>
+          <p class="links"><span class="soon">Подробнее о проекте <small>скоро</small></span><a href="https://github.com/kolganovr/halfword">GitHub</a><a href="https://kolganovr.github.io/halfword/">Демо в браузере</a></p>
+        </div>
+      </article>
+  </section>
+
+  <section class="section section-side" id="about" aria-labelledby="h-about">
+    <h2 class="t-headline-sm" id="h-about">Обо мне</h2>
+    <p class="about t-headline-md">Четыре года преподавал программирование и ИИ, больше 1000 учеников. Сейчас веду <span class="nb">AI-проекты</span> целиком: от разговора с заказчиком до релиза и поддержки. Ищу постоянную работу <span class="nb">AI-инженером</span>, удалённо, с Москвой разница час.</p>
+  </section>
+
+  <section class="section section-side" id="stack" aria-labelledby="h-stack">
+    <h2 class="t-headline-sm" id="h-stack">Стек</h2>
+    <dl class="table">
+        <div><dt>LLM и агенты</dt><dd>Claude, Gemini, OpenAI API, MCP, tool calling, eval-стенды</dd></div>
+        <div><dt>Автоматизация</dt><dd>n8n, Telegram Bot API, Google Sheets API, Playwright</dd></div>
+        <div><dt>Локальные модели</dt><dd>llama.cpp, Gemma 3 1B, PyTorch, LightGBM</dd></div>
+        <div><dt>Код</dt><dd>Python, JavaScript, Node.js, Rust</dd></div>
+        <div><dt>Инфраструктура</dt><dd>Linux, systemd, cron, Git, GitHub Actions</dd></div>
+    </dl>
+  </section>
+
+  <section class="section section-side" id="contacts" aria-labelledby="h-contacts">
+    <h2 class="t-headline-sm" id="h-contacts">Контакты</h2>
+    <div>
+      <p class="contacts-lead t-headline-lg">Открыт к удалённой работе. Быстрее всего отвечаю в Telegram</p>
+      <dl class="table contacts">
+          <div><dt>Telegram</dt><dd><a href="https://t.me/kolganovr">@kolganovr</a></dd></div>
+          <div><dt>Почта</dt><dd><a href="mailto:kolganov2003@gmail.com">kolganov2003@gmail.com</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/kolganovr">github.com/kolganovr</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+</body>
+</html>

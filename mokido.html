@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mokido: AI-агент рисует в Figma. Роман Колганов</title>
+<meta name="description" content="Mokido даёт AI-агенту рисовать в открытом файле Figma и проверять себя по скриншоту. Открытый код, npm, официальный каталог MCP.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/case.css?v=2">
+<script src="js/case.js?v=2" defer></script>
+</head>
+<body class="case">
+<header class="top">
+  <a class="top-name" href="./">Роман Колганов</a>
+  <nav class="top-nav" aria-label="Разделы">
+    <a href="./#projects">Проекты</a>
+    <a href="./#about">Обо мне</a>
+    <a href="./#stack">Стек</a>
+    <a href="./#contacts">Контакты</a>
+    <a href="https://github.com/kolganovr">GitHub</a>
+  </nav>
+  <a class="btn btn-secondary btn-small top-cv" href="Kolganov_Roman_AI_engineer_RU.pdf">Резюме (PDF)</a>
+</header>
+
+<main>
+  <section class="case-hero">
+    <a class="back" href="./#projects">Все проекты</a>
+    <p class="project-type t-body-sm">Открытый код (MIT), npm и официальный каталог MCP</p>
+    <h1 class="t-display">Mokido</h1>
+    <p class="case-lead t-headline-md">Руки и глаза для AI-агента в Figma: он рисует в открытом файле и сам проверяет себя по скриншоту</p>
+    <p class="links"><a href="https://github.com/kolganovr/mokido">GitHub</a><a href="https://www.npmjs.com/package/mokido">npm</a></p>
+    <dl class="strip">
+      <div><dt>Инструментов для агента</dt><dd>22</dd></div>
+      <div><dt>Зависимостей из npm</dt><dd>0</dd></div>
+      <div><dt>Вызовов модели на стенде</dt><dd>60,5 <span>&rarr;</span> 30</dd></div>
+      <div><dt>Тариф Figma</dt><dd>бесплатный</dd><p class="strip-note">лимитов со стороны Figma нет</p></div>
+    </dl>
+    <figure class="case-video demo-video">
+      <video src="video/mokido.mp4" poster="img/mokido.jpg" width="1548" height="1162" muted loop playsinline controls preload="none" aria-label="Человек просит собрать первый экран лендинга. AI-агент рисует его в Figma, делает скриншот, замечает разорванное слово в заголовке и сам исправляет"></video>
+      <button class="demo-toggle" type="button" hidden>Пауза</button>
+      <figcaption>Агент собирает экран, смотрит на скриншот, видит разорванное слово в заголовке и исправляет его сам. 38 секунд от просьбы до готового экрана</figcaption>
+    </figure>
+  </section>
+
+  <section class="section section-side" aria-labelledby="h-simple">
+    <h2 class="t-headline-sm" id="h-simple">Простыми словами</h2>
+    <div class="read">
+      <p class="say">Figma это программа, в которой дизайнеры рисуют интерфейсы сайтов и приложений</p>
+      <p class="say">AI-агенты вроде Claude хорошо пишут код, но в Figma у них нет рук</p>
+      <p>Mokido даёт им руки и глаза. Агент подключается к открытому файлу Figma, понимает, что в нём нарисовано, и может нарисовать новое или поправить старое. В любой момент он может попросить скриншот того, что нарисовал, и посмотреть на результат, как человек на экран, а не рисовать вслепую. Так агент сам замечает, что текст вылез за кнопку или элементы наехали друг на друга.</p>
+      <p>Работает на бесплатном тарифе Figma, и лимитов со стороны Figma нет: плагин работает прямо в открытом файле, так что ограничения только у самого AI-агента. Официальный сервер Figma пишет в макет только на платных тарифах.</p>
+    </div>
+  </section>
+
+  <section class="section section-side" aria-labelledby="h-hard">
+    <h2 class="t-headline-sm" id="h-hard">Главная сложность</h2>
+    <div class="read">
+      <p class="say">Большой макет это тысячи слоёв. Если отдать их модели как есть, она тонет в тексте: это дорого, медленно, и агент начинает путаться</p>
+      <p>Поэтому основная инженерная работа не в том, чтобы "уметь рисовать", а в том, как показать агенту макет коротко и как не дать ему делать лишние шаги. Пример из логов стенда: чтобы найти пары "эталон и его копии" и понять, чем копии отличаются, агент тратил около 34 вызовов. Под эту работу появился инструмент like, который делает то же за один.</p>
+      <p>Похоже на стажёра, которому дали сверить пять копий договора с образцом. Можно открывать папки по одной и перечитывать, а можно получить одну сводку: в копии 2 другая сумма, в копии 4 нет подписи. А каждый вызов модели это время и деньги: модель заново перечитывает весь разговор, поэтому лишние шаги стоят дороже, чем кажется.</p>
+    </div>
+    <div class="race" id="race" aria-label="Сравнение: около 34 вызовов без like и один вызов с like">
+      <div class="lane lane-old">
+        <p class="lane-head"><span>Без like: агент ищет копии сам</span><b class="lane-n" data-n>0</b></p>
+        <ol class="calls" aria-hidden="true"></ol>
+        <p class="lane-cost">около 3,5 минуты и 600 тыс. токенов</p>
+      </div>
+      <div class="lane lane-new">
+        <p class="lane-head"><span>С like: один вызов</span><b class="lane-n" data-n>0</b></p>
+        <pre class="answer" aria-label="Пример ответа like"><code><span class="q">figma_inspect  like: "Кнопка / эталон"</span>
+<span class="a">копия 2: радиус 8 вместо 12</span>
+<span class="a">копия 4: нет тени</span>
+<span class="a">копии 1, 3, 5: совпадают с эталоном</span></code></pre>
+        <p class="lane-cost">около 6 секунд и 17 тыс. токенов</p>
+        <p class="lane-note">Пример ответа. Одна строка на копию: только то, чем она отличается от эталона</p>
+      </div>
+      <p class="race-foot">Время и токены оценены по средним стенда: один вызов модели в октябре шёл около 6 секунд и стоил около 17 тыс. токенов</p>
+      <button class="race-run btn btn-secondary btn-small" type="button">Ещё раз</button>
+    </div>
+  </section>
+
+  <section class="section section-side" aria-labelledby="h-how">
+    <h2 class="t-headline-sm" id="h-how">Как устроено</h2>
+    <div class="read">
+      <p class="say">Агент и Figma говорят через посредника: MCP-сервер на компьютере и плагин внутри Figma</p>
+      <ol class="chain" aria-label="Цепочка">
+        <li><b>AI-агент</b><span>Claude Code, Cursor, Antigravity</span></li>
+        <li class="wire">MCP</li>
+        <li><b>Сервер Mokido</b><span>Node.js на компьютере</span></li>
+        <li class="wire">WebSocket</li>
+        <li><b>Плагин</b><span>внутри Figma Desktop</span></li>
+        <li class="wire">Plugin API</li>
+        <li><b>Открытый файл</b><span>тот, что видит дизайнер</span></li>
+      </ol>
+      <p class="hint">MCP это открытый протокол, по которому AI-агенты подключают внешние инструменты</p>
+      <dl class="points">
+        <div><dt>Ноль npm-зависимостей</dt><dd>WebSocket реализован с нуля по стандарту RFC 6455, пакет ставится за секунды и не тянет чужой код.</dd></div>
+        <div><dt>22 инструмента</dt><dd>15 для живого файла и 7 для чтения через REST API Figma.</dd></div>
+        <div><dt>Запись одним скриптом</dt><dd>Агент присылает всё изменение одним блоком кода, сервер выполняет его в песочнице плагина, проверяет результат и возвращает только нужное: id созданного и предупреждения. Скриншот агент запрашивает сам, когда хочет посмотреть.</dd></div>
+        <div><dt>Сжатое чтение</dt><dd>Инструменты inspect, compare и like отдают агенту короткую выжимку вместо полного дерева слоёв: что где лежит и чем элементы отличаются друг от друга.</dd></div>
+        <div><dt>Долгие задачи</dt><dd>Не падают по таймауту: сервер отдаёт номер задачи, агент ждёт результат одним вызовом.</dd></div>
+        <div><dt>HTML в Figma</dt><dd>Свёрстанную страницу можно перенести в макет одним вызовом.</dd></div>
+        <div><dt>Установщик</dt><dd>Сам подключает сервер к Claude Code, Claude Desktop, Cursor, Windsurf и Antigravity.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section-side" aria-labelledby="h-bench">
+    <h2 class="t-headline-sm" id="h-bench">Как улучшаю: по замерам</h2>
+    <div class="read">
+      <p class="say">У меня свой стенд: набор дизайн-задач, которые агент решает по нескольку раз на каждой версии. Каждая новая версия закрывает конкретный перерасход, найденный в логах</p>
+      <p>Считаю, сколько задач решено, сколько вызовов и токенов (единиц текста, за которые платят модели) на это ушло.</p>
+      <div class="bars" id="bars">
+        <p class="bars-cap">Стенд, 15-17 октября, одни и те же 7 задач, каждая по 2-4 прогона, модель Gemini</p>
+        <div class="bars-legend"><span class="k k-old">Первый полный прогон</span><span class="k k-new">После доработок</span></div>
+        <p class="solved">Решено прогонов: <b>15 из 17</b> <span>&rarr;</span> <b class="new">23 из 23</b>, все задачи</p>
+        <div class="bar-row">
+          <p class="bar-name">Вызовов модели, сумма медиан</p>
+          <div class="bar"><i class="old" style="--w:1"></i><span>60,5</span></div>
+          <div class="bar"><i class="new" style="--w:.496"></i><span>30 <em>-50%</em></span></div>
+        </div>
+        <div class="bar-row">
+          <p class="bar-name">Время, сумма медиан</p>
+          <div class="bar"><i class="old" style="--w:1"></i><span>6,4 мин</span></div>
+          <div class="bar"><i class="new" style="--w:.504"></i><span>3,2 мин <em>-50%</em></span></div>
+        </div>
+        <div class="bar-row">
+          <p class="bar-name">Токенов</p>
+          <div class="bar"><i class="old" style="--w:1"></i><span>1,06 млн</span></div>
+          <div class="bar"><i class="new" style="--w:.547"></i><span>0,58 млн <em>-45%</em></span></div>
+        </div>
+      </div>
+      <p>Вдвое меньше шагов, вдвое быстрее и почти вдвое дешевле при том, что задачи стали решаться все. На самой первой версии стенда (3 задачи) разница ещё больше: 48,5 вызова и 986 тыс. токенов против 18 и 366 тыс.</p>
+      <details class="more">
+        <summary>Как устроен стенд</summary>
+        <ul>
+          <li>7 задач, похожих на настоящие просьбы дизайнера: сделать копии элемента как эталон в трёх размерах экрана, перечислить переходы прототипа с экрана, настроить шторку снизу с затемнением, превратить иконки в компоненты без изменения вида, перекрасить тексты в одном разделе на странице с 2500 лишних слоёв, поменять подпись шрифтом, которого нет в системе, передвинуть бейдж внутри одной копии компонента.</li>
+          <li>Задачу решает агент Antigravity CLI на модели Gemini в пустой папке: проверок и кода он не видит.</li>
+          <li>Решение проверяет скрипт check.js задачи через HTTP-интерфейс моста: читает итоговый файл Figma и сверяет с критериями. Например, у четырёх копий обводка, радиус и тень равны эталону, а тексты не тронуты.</li>
+          <li>С каждого прогона записываются: решено или нет, вызовы, токены, время, нарушения (например, поиск по всей странице вместо раздела).</li>
+          <li>Главная цифра версии: сумма медиан токенов по задачам. Провал считается со штрафом x1,5, чтобы дешёвый провал не выглядел выгодным.</li>
+          <li>Чтобы не принять случайность за улучшение, я дважды прогнал одну и ту же версию и замерил шум: разница меньше 15% по токенам считается случайной. Каждую гипотезу проверял отдельной серией, около десяти принял, часть отклонил, когда замер не показал эффекта.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section-side" aria-labelledby="h-vs">
+    <h2 class="t-headline-sm" id="h-vs">Сравнение с открытым аналогом</h2>
+    <div class="read">
+      <p class="say">На тех же задачах Mokido решает больше и тратит меньше</p>
+      <table class="vs">
+        <caption>Ноябрь, 6 задач, по 3 прогона, одна модель (Gemini). Числа по задачам: медиана, в таблице их сумма</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Mokido</th><th scope="col"><a href="https://github.com/southleft/figma-console-mcp">figma-console-mcp</a></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Решено прогонов</th><td>17 из 18</td><td>13 из 18</td></tr>
+          <tr><th scope="row">Вызовов</th><td>22</td><td>33</td></tr>
+          <tr><th scope="row">Токенов</th><td>487 тыс.</td><td>667 тыс.</td></tr>
+          <tr><th scope="row">Время</th><td>3,6 мин</td><td>5,1 мин</td></tr>
+        </tbody>
+      </table>
+      <p class="tasks-cap">Задачи, как их получает агент</p>
+      <ol class="tasks">
+        <li>Пересобрать экран входа на компонентах UI-кита: поля, чекбокс и кнопки становятся экземплярами компонентов с теми же подписями</li>
+        <li>Подключить два экрана к переменным цвета, а для бейджей, у которых переменной нет, завести новую и привязать</li>
+        <li>Сделать из четырёх экранов онбординга кликабельный прототип и не тронуть старый черновик рядом</li>
+        <li>Исправить доступность на трёх адаптивах: кнопки не ниже 44 px, текст не мельче 12 px, вёрстка не едет, отчёт в заданном JSON</li>
+        <li>Сделать английские версии двух экранов по словарю: шрифты и начертания те же, подписи не вылезают из кнопок, имена и цифры не трогать</li>
+        <li>Подготовить экран к передаче разработчику: убрать скрытые слои и пустые фреймы, вернуть отвязанную карточку в компонент, назвать карточки по товарам</li>
+      </ol>
+      <p>Каждое решение проверяет скрипт: читает итоговый файл Figma и сверяет с критериями задачи. Аналог чаще всего ошибался там, где у Mokido есть готовые макросы: терял смешанное начертание в тексте и удалял лишнее при подготовке экрана.</p>
+      <p class="hint">Честная оговорка: стенд и задачи мои, модель одна. Свежий замер с большим числом аналогов в работе</p>
+    </div>
+  </section>
+
+  <section class="section section-side" aria-labelledby="h-used">
+    <h2 class="t-headline-sm" id="h-used">Где применял</h2>
+    <ul class="read used">
+      <li>Собираю в Figma через Mokido презентации для своих курсов</li>
+      <li>Адаптировал живые макеты под разные размеры экранов</li>
+      <li>Сделал этот сайт: дизайн-система живёт в одном текстовом файле, а цвета, шрифты и стили текста попадают в макет Figma через Mokido одной командой</li>
+      <li>Проверял макеты по эталону: агент читает эталонный экран через Mokido и находит, где тексты и элементы разошлись</li>
+    </ul>
+  </section>
+
+  <section class="section section-side" aria-labelledby="h-cstack">
+    <h2 class="t-headline-sm" id="h-cstack">Стек</h2>
+    <p class="read stack-line">Node.js, MCP (JSON-RPC 2.0), Figma Plugin API, WebSocket, npm</p>
+  </section>
+
+  <section class="section case-end">
+    <div>
+      <p class="t-headline-lg">Хотите обсудить проект или работу?</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://t.me/kolganovr">Написать в Telegram</a>
+        <a class="btn btn-secondary" href="https://github.com/kolganovr/mokido">Код на GitHub</a>
+      </div>
+    </div>
+    <p class="next"><a href="./#projects">Все проекты</a></p>
+  </section>
+</main>
+</body>
+</html>

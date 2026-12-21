@@ -1,0 +1,119 @@
+/* Собрано из DESIGN.md командой tools/sync.py build. Руками не править. */
+:root {
+  --color-palette-ink-950: #0B0B0C;
+  --color-palette-gray-700: #3A3A3E;
+  --color-palette-gray-500: #66666C;
+  --color-palette-gray-150: #E4E4E6;
+  --color-palette-gray-50: #F5F5F5;
+  --color-palette-white: #FFFFFF;
+  --color-palette-blue-700: #0029A8;
+  --color-palette-blue-600: #0038E0;
+  --color-primary: var(--color-palette-blue-600);
+  --color-primary-hover: var(--color-palette-blue-700);
+  --color-on-primary: var(--color-palette-white);
+  --color-surface: var(--color-palette-white);
+  --color-surface-alt: var(--color-palette-gray-50);
+  --color-on-surface: var(--color-palette-ink-950);
+  --color-on-surface-secondary: var(--color-palette-gray-700);
+  --color-on-surface-muted: var(--color-palette-gray-500);
+  --color-border: var(--color-palette-gray-150);
+  --color-border-strong: var(--color-palette-ink-950);
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --space-max-width: 1280px;
+  --space-lg-grid-columns: 12;
+  --space-lg-grid-gutter: 24px;
+  --space-lg-grid-margin: 48px;
+  --space-sm-grid-columns: 4;
+  --space-sm-grid-gutter: 16px;
+  --space-sm-grid-margin: 20px;
+  --radius-none: 0px;
+  --radius-full: 9999px;
+  --motion-state-change: 120ms ease-out 0ms;
+  --motion-surface-enter: 240ms cubic-bezier(0.2, 0, 0, 1) 0ms;
+  --type-display-family: 'Inter', system-ui, sans-serif;
+  --type-display-size: 88px;
+  --type-display-weight: 700;
+  --type-display-line: 0.95;
+  --type-display-tracking: -0.04em;
+  --type-headline-lg-family: 'Inter', system-ui, sans-serif;
+  --type-headline-lg-size: 56px;
+  --type-headline-lg-weight: 700;
+  --type-headline-lg-line: 1.0;
+  --type-headline-lg-tracking: -0.03em;
+  --type-headline-md-family: 'Inter', system-ui, sans-serif;
+  --type-headline-md-size: 32px;
+  --type-headline-md-weight: 600;
+  --type-headline-md-line: 1.1;
+  --type-headline-md-tracking: -0.02em;
+  --type-headline-sm-family: 'Inter', system-ui, sans-serif;
+  --type-headline-sm-size: 22px;
+  --type-headline-sm-weight: 600;
+  --type-headline-sm-line: 1.25;
+  --type-headline-sm-tracking: -0.01em;
+  --type-body-lg-family: 'Inter', system-ui, sans-serif;
+  --type-body-lg-size: 21px;
+  --type-body-lg-weight: 400;
+  --type-body-lg-line: 1.45;
+  --type-body-lg-tracking: -0.01em;
+  --type-body-md-family: 'Inter', system-ui, sans-serif;
+  --type-body-md-size: 17px;
+  --type-body-md-weight: 400;
+  --type-body-md-line: 1.6;
+  --type-body-md-tracking: 0em;
+  --type-body-sm-family: 'Inter', system-ui, sans-serif;
+  --type-body-sm-size: 15px;
+  --type-body-sm-weight: 400;
+  --type-body-sm-line: 1.5;
+  --type-body-sm-tracking: 0em;
+  --type-label-md-family: 'Inter', system-ui, sans-serif;
+  --type-label-md-size: 13px;
+  --type-label-md-weight: 600;
+  --type-label-md-line: 1.2;
+  --type-label-md-tracking: 0.08em;
+  --type-data-xl-family: 'JetBrains Mono', ui-monospace, monospace;
+  --type-data-xl-size: 64px;
+  --type-data-xl-weight: 500;
+  --type-data-xl-line: 1.0;
+  --type-data-xl-tracking: -0.04em;
+  --type-data-sm-family: 'JetBrains Mono', ui-monospace, monospace;
+  --type-data-sm-size: 14px;
+  --type-data-sm-weight: 500;
+  --type-data-sm-line: 1.4;
+  --type-data-sm-tracking: 0em;
+}
+@media (max-width: 767px) {
+  :root {
+    --type-display-family: 'Inter', system-ui, sans-serif;
+    --type-display-size: 48px;
+    --type-display-weight: 700;
+    --type-display-line: 1.0;
+    --type-display-tracking: -0.035em;
+    --type-headline-lg-family: 'Inter', system-ui, sans-serif;
+    --type-headline-lg-size: 36px;
+    --type-headline-lg-weight: 700;
+    --type-headline-lg-line: 1.05;
+    --type-headline-lg-tracking: -0.025em;
+    --type-data-xl-family: 'JetBrains Mono', ui-monospace, monospace;
+    --type-data-xl-size: 44px;
+    --type-data-xl-weight: 500;
+    --type-data-xl-line: 1.0;
+    --type-data-xl-tracking: -0.03em;
+  }
+}
+.t-display { font: var(--type-display-weight) var(--type-display-size)/var(--type-display-line) var(--type-display-family); letter-spacing: var(--type-display-tracking); }
+.t-headline-lg { font: var(--type-headline-lg-weight) var(--type-headline-lg-size)/var(--type-headline-lg-line) var(--type-headline-lg-family); letter-spacing: var(--type-headline-lg-tracking); }
+.t-headline-md { font: var(--type-headline-md-weight) var(--type-headline-md-size)/var(--type-headline-md-line) var(--type-headline-md-family); letter-spacing: var(--type-headline-md-tracking); }
+.t-headline-sm { font: var(--type-headline-sm-weight) var(--type-headline-sm-size)/var(--type-headline-sm-line) var(--type-headline-sm-family); letter-spacing: var(--type-headline-sm-tracking); }
+.t-body-lg { font: var(--type-body-lg-weight) var(--type-body-lg-size)/var(--type-body-lg-line) var(--type-body-lg-family); letter-spacing: var(--type-body-lg-tracking); }
+.t-body-md { font: var(--type-body-md-weight) var(--type-body-md-size)/var(--type-body-md-line) var(--type-body-md-family); letter-spacing: var(--type-body-md-tracking); }
+.t-body-sm { font: var(--type-body-sm-weight) var(--type-body-sm-size)/var(--type-body-sm-line) var(--type-body-sm-family); letter-spacing: var(--type-body-sm-tracking); }
+.t-label-md { font: var(--type-label-md-weight) var(--type-label-md-size)/var(--type-label-md-line) var(--type-label-md-family); letter-spacing: var(--type-label-md-tracking); }
+.t-data-xl { font: var(--type-data-xl-weight) var(--type-data-xl-size)/var(--type-data-xl-line) var(--type-data-xl-family); letter-spacing: var(--type-data-xl-tracking); }
+.t-data-sm { font: var(--type-data-sm-weight) var(--type-data-sm-size)/var(--type-data-sm-line) var(--type-data-sm-family); letter-spacing: var(--type-data-sm-tracking); }

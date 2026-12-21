@@ -1,0 +1,189 @@
+/* Главная. Значения цветов, шрифтов и отступов берутся из tokens.css (собран из DESIGN.md). */
+@font-face { font-family: 'Inter'; src: url('../fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2'); font-weight: 100 800; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/jetbrains-mono-cyrillic.woff2') format('woff2'); font-weight: 100 800; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
+:root { --margin: var(--space-lg-grid-margin); --content: 1344px; --pad: 16px; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-surface); color: var(--color-on-surface); font: var(--type-body-md-weight) var(--type-body-md-size)/var(--type-body-md-line) var(--type-body-md-family); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+::selection { background: var(--color-primary); color: var(--color-on-primary); }
+
+.top, .hero, .section { width: 100%; max-width: calc(var(--content) + 2 * var(--margin)); margin-inline: auto; padding-inline: var(--margin); }
+
+/* Шапка */
+.top { display: flex; align-items: center; gap: var(--space-lg); height: 72px; font-size: 15px; }
+.top-name { font-weight: 600; text-decoration: none; margin-right: auto; }
+.top-nav { display: flex; gap: 28px; }
+.top-nav a { text-decoration: none; transition: color var(--motion-state-change); }
+.top-nav a:hover, .top-name:hover { color: var(--color-primary); }
+
+/* Кнопки */
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px; border: 1px solid transparent; font: var(--type-label-md-weight) var(--type-label-md-size)/var(--type-label-md-line) var(--type-label-md-family); letter-spacing: var(--type-label-md-tracking); text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color var(--motion-state-change), color var(--motion-state-change), border-color var(--motion-state-change); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--color-primary); color: var(--color-on-primary); }
+.btn-primary:hover { background: var(--color-primary-hover); }
+.btn-secondary { background: var(--color-surface); border-color: var(--color-border-strong); }
+.btn-secondary:hover { background: var(--color-on-surface); color: var(--color-surface); }
+.btn-small { height: 40px; padding: 0 16px; }
+
+/* Первый экран */
+.hero { position: relative; padding-top: 64px; padding-bottom: 64px; }
+main { overflow-x: clip; }
+.hero-role { margin-bottom: 36px; }
+.title { position: relative; width: fit-content; }
+.title h1 { font-size: min(var(--type-display-size), 7.5vw); transform-origin: 0 0; }
+.ln { display: block; white-space: nowrap; }
+.hero-lead { max-width: 774px; margin-top: 60px; color: var(--color-on-surface-secondary); text-wrap: pretty; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-md); margin-top: var(--space-lg); }
+
+/* Комментарий с задачей */
+.note { position: absolute; top: 64px; right: var(--margin); width: 304px; padding: 16px 20px 18px; background: var(--color-surface-alt); font-size: 15px; line-height: 1.45; }
+.note-name { font-weight: 600; }
+.note-text { color: var(--color-on-surface-secondary); }
+.note-rest { visibility: hidden; }
+
+/* Рамка выделения и курсор агента */
+.frame { position: absolute; top: calc(-1 * var(--pad)); left: calc(-1 * var(--pad)); width: calc(100% + 2 * var(--pad)); height: calc(100% + 2 * var(--pad)); border: 1.5px solid var(--color-primary); pointer-events: none; }
+.knob { position: absolute; width: 9px; height: 9px; background: var(--color-surface); border: 1.5px solid var(--color-primary); }
+.knob.tl { top: -5px; left: -5px; } .knob.tr { top: -5px; right: -5px; } .knob.bl { bottom: -5px; left: -5px; } .knob.br { bottom: -5px; right: -5px; }
+.knob { pointer-events: auto; cursor: nwse-resize; touch-action: none; }
+.knob.tr, .knob.bl { cursor: nesw-resize; }
+.knob::after { content: ''; position: absolute; inset: -18px; }
+/* Пока тянут, заголовок лежит поверх соседей, фона у рамки нет: текст просвечивает */
+.title.grab { z-index: 2; }
+.title.grab h1 { pointer-events: none; }
+.knob:hover { background: var(--color-primary); }
+.size { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); padding: 2px 6px; background: var(--color-primary); color: var(--color-on-primary); font: 500 12px/1.4 var(--type-data-sm-family); white-space: nowrap; opacity: 0; }
+.agent { position: absolute; top: calc(100% + var(--pad) + 8px); left: calc(100% + var(--pad) + 8px); color: var(--color-primary); pointer-events: none; z-index: 1; }
+.agent svg { display: block; fill: currentColor; stroke: var(--color-surface); stroke-width: 1.5; stroke-linejoin: round; transform-origin: 0 0; overflow: visible; }
+.agent span { position: absolute; top: 19px; left: 16px; padding: 4px 8px; background: currentColor; font-size: 13px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.agent span { background: var(--color-primary); color: var(--color-on-primary); }
+
+/* Секции: линейка во всю ширину, подпись, содержимое */
+.section { padding-bottom: var(--space-3xl); }
+.section::before { content: ''; display: block; grid-column: 1 / -1; height: 1px; margin-bottom: var(--space-lg); background: var(--color-border-strong); }
+.section-side { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-lg-grid-gutter); }
+.section-side > h2 { grid-column: 1 / 4; }
+.section-side > h2 + * { grid-column: 4 / -1; }
+.section a:not(.btn) { color: var(--color-primary); text-decoration: none; }
+.section a:not(.btn):hover { color: var(--color-primary-hover); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Проект: демо на 7 колонок, текст на 5 */
+.project { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-lg-grid-gutter); padding-block: var(--space-xl); border-bottom: 1px solid var(--color-border); }
+.project:last-child { border-bottom: 0; padding-bottom: 0; }
+.project { grid-template-rows: auto 1fr; }
+.demo { grid-column: 1 / span 7; grid-row: 1 / span 2; }
+.project-head { grid-column: 8 / span 5; grid-row: 1; padding-left: var(--space-md); }
+.project-text { grid-column: 8 / span 5; grid-row: 2; display: flex; flex-direction: column; align-items: flex-start; padding-left: var(--space-md); }
+.project-type { margin-bottom: var(--space-sm); color: var(--color-on-surface-muted); }
+.project-head h3 { margin-bottom: var(--space-md); text-wrap: balance; }
+.project-text .t-body-lg { color: var(--color-on-surface-secondary); text-wrap: pretty; }
+.facts { width: 100%; margin-top: auto; padding-top: var(--space-xl); }
+.facts div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--space-md); align-items: baseline; padding-block: 12px; border-top: 1px solid var(--color-border); }
+.facts dt, .table dt { color: var(--color-on-surface-muted); font-size: 15px; line-height: 1.4; }
+.facts dd, .table dd { font: var(--type-data-sm-weight) var(--type-data-sm-size)/var(--type-data-sm-line) var(--type-data-sm-family); }
+.links { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); padding-top: 12px; font-weight: 600; font-size: 15px; }
+.soon { color: var(--color-on-surface-muted); font-weight: 400; cursor: default; }
+.soon small { margin-left: 4px; padding: 2px 6px; background: var(--color-surface-alt); font: 500 12px/1.4 var(--type-data-sm-family); }
+
+/* Видео */
+.demo-video { position: relative; align-self: start; }
+.demo-video video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-on-surface); }
+.demo-toggle { position: absolute; right: 0; bottom: 0; min-width: 88px; height: 40px; border: 0; background: var(--color-surface); color: var(--color-on-surface); font: 500 13px/1 var(--type-data-sm-family); cursor: pointer; transition: background-color var(--motion-state-change), color var(--motion-state-change); }
+.demo-toggle:hover { background: var(--color-primary); color: var(--color-on-primary); }
+
+/* Чат SMM-агента: вид переписки в Telegram */
+.chat { --tg-bg: #DFE6EC; --tg-mine: #E3F7D2; --tg-time: #8C99A5; --tg-btn: #2F7FD0;
+  display: flex; flex-direction: column; height: 580px; background: var(--tg-bg); font-size: 15px; line-height: 1.4; }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+.chat-ava { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--tg-btn); color: #fff; font: 600 15px/1 var(--type-body-md-family); }
+.chat-who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.chat-who b { font-weight: 600; }
+.chat-status { color: var(--tg-time); font-size: 13px; }
+.chat-status.on { color: var(--tg-btn); }
+.chat-demo { color: var(--color-on-surface-muted); font-size: 13px; text-align: right; }
+.chat-log { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 20px; overflow-y: auto; }
+.chat-log:focus-visible { outline-offset: -2px; }
+.chat-log > .gap { margin-top: 8px; }
+.bubble-wrap { flex: none; max-width: min(460px, 88%); display: flex; flex-direction: column; gap: 4px; }
+.msg { position: relative; flex: none; max-width: min(460px, 88%); padding: 8px 12px 6px; border-radius: 14px; background: var(--color-surface); box-shadow: 0 1px 1px rgba(0, 0, 0, .08); }
+.bubble-wrap .msg { max-width: none; }
+.msg p + p { margin-top: 4px; }
+.msg b { font-weight: 600; }
+.msg-meta { color: var(--tg-time); font-size: 13px; }
+.msg-time { float: right; margin: 6px 0 -4px 10px; color: var(--tg-time); font-size: 12px; line-height: 1.6; }
+.msg.tail { border-bottom-left-radius: 0; }
+.msg.tail::after { content: ""; position: absolute; left: -8px; bottom: 0; width: 9px; height: 16px; background: inherit; clip-path: path("M9 0 V16 H0 C5 14 8 10 9 4 Z"); }
+.msg.mine { align-self: flex-end; background: var(--tg-mine); }
+.msg.mine .msg-time { color: #5D9E52; }
+.msg.mine.tail { border-bottom-left-radius: 14px; border-bottom-right-radius: 0; }
+.msg.mine.tail::after { left: auto; right: -8px; clip-path: path("M0 0 V16 H9 C4 14 1 10 0 4 Z"); }
+.msg mark { background: none; color: var(--color-primary); font-weight: 600; }
+.msg.rule b { color: var(--tg-btn); }
+/* Кнопки под сообщением бота, как inline-клавиатура Telegram */
+.kb { display: flex; flex-wrap: wrap; gap: 4px; }
+.kb button { flex: 1 1 auto; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--color-surface); box-shadow: 0 1px 2px rgba(0, 0, 0, .18); color: var(--tg-btn); font: 600 14px/1.3 var(--type-body-md-family); cursor: pointer; transition: background-color var(--motion-state-change), color var(--motion-state-change); }
+.kb button:hover { background: var(--tg-btn); color: #fff; }
+@media (max-width: 479px) {
+  .chat-head { flex-wrap: wrap; row-gap: 4px; }
+  .chat-demo { width: 100%; text-align: left; }
+}
+.kb button:focus-visible { outline: 2px solid var(--tg-btn); outline-offset: 1px; }
+
+/* Обо мне, стек, контакты */
+.nb { white-space: nowrap; }
+.about { max-width: 920px; font-weight: 400; line-height: 1.3; text-wrap: pretty; }
+.table div { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--space-lg-grid-gutter); align-items: baseline; padding-block: 16px; border-bottom: 1px solid var(--color-border); }
+.table div:first-child { padding-top: 0; }
+.table dt { grid-column: span 3; }
+.table dd { grid-column: span 6; font-size: 16px; overflow-wrap: anywhere; }
+.contacts-lead { max-width: 900px; margin-bottom: var(--space-2xl); text-wrap: balance; }
+.contacts div:first-child { padding-top: 16px; border-top: 1px solid var(--color-border); }
+
+/* До начала сцены экран пуст, дальше видимостью управляет hero.js */
+.scene .hero [data-part] { visibility: hidden; }
+.scene .hero [data-part].on { visibility: visible; }
+
+@media (max-width: 1399px) {
+  .hero { padding-top: 40px; }
+  .note { position: static; width: 304px; margin: 0 0 32px auto; }
+  .hero-role { position: absolute; top: 40px; }
+  .agent { left: calc(100% - 72px); }
+}
+@media (min-width: 768px) and (max-width: 1399px) {
+  /* Текст не заходит под подпись курсора */
+  .hero-lead { max-width: min(774px, calc(78vw - 72px)); }
+}
+@media (max-width: 959px) {
+  /* Название над демо, между проектами воздуха заметно больше, чем внутри карточки */
+  .project { display: block; padding-block: var(--space-2xl); }
+  .project:first-of-type { padding-top: var(--space-lg); }
+  .project-head { padding: 0 0 var(--space-lg); }
+  .project-head h3 { margin-bottom: 0; }
+  .project-text { padding: var(--space-lg) 0 0; }
+  .facts { padding-top: var(--space-lg); }
+}
+@media (max-width: 767px) {
+  :root { --margin: var(--space-sm-grid-margin); --pad: 10px; }
+  .top { flex-wrap: wrap; height: auto; padding-top: 14px; gap: 10px var(--space-md); }
+  .top-nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; font-size: 14px; padding-block: 8px; border-block: 1px solid var(--color-border); }
+  .hero { padding-top: 24px; padding-bottom: 48px; }
+  .note { width: 100%; margin: 0 0 32px; padding: 12px 16px 14px; }
+  .hero-role { position: static; margin-bottom: 24px; }
+  .title h1 { font-size: min(var(--type-display-size), 12.3vw); }
+  .ch { display: block; }
+  .hero-lead { font-size: 19px; margin-top: 64px; }
+  .agent { left: calc(100% - 78px); }
+  .section { padding-bottom: var(--space-2xl); }
+  .section-side { display: block; }
+  .section-side > h2 { margin-bottom: var(--space-lg); }
+  .about { font-size: 24px; }
+  .contacts-lead { margin-bottom: var(--space-xl); }
+  .table dt, .table dd { grid-column: 1 / -1; }
+  .table div { row-gap: 4px; }
+  .hero-actions .btn { flex: 1 1 auto; }
+}
