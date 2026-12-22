@@ -234,23 +234,57 @@ SOFTWARE.
     if (!('IntersectionObserver' in window)) return;
     document.body.classList.add('staged');
     stage.hidden = false;
+    var MOVE = { duration: 420, easing: 'cubic-bezier(.3, 0, .1, 1)' }, moves = [];
+    function hintText(i) { return nb(i < 5 ? 'Листайте вниз, дальше ' + NEXT[i] : 'Пост готов, это последняя остановка'); }
+    function copy(i) { return stops[i].querySelector('.sheet').cloneNode(true); }
     function show(i, force) {
       if (i === now && !force) return;
+      var old = slot.lastElementChild, sheet = copy(i), first = now < 0;
+      /* Откуда едем: то, что на экране сейчас, даже если прошлая смена не доиграла */
+      var h0 = old ? old.offsetHeight : 0, top0 = getComputedStyle(stage).top;
+      /* У плана и обложки другая вёрстка: там сначала гаснет старое, потом появляется новое, без наложения */
+      var apart = i !== now && (i === 0 || i === 5 || now === 0 || now === 5);
       now = i;
-      slot.replaceChildren(stops[i].querySelector('.sheet').cloneNode(true));
+      moves.forEach(function (m) { m.cancel(); }); moves = [];
+      slot.replaceChildren(sheet);
       each(rail, function (r, k) { if (k === i) r.setAttribute('aria-current', 'step'); else r.removeAttribute('aria-current'); });
-      go.textContent = nb(i < 5 ? 'Листайте вниз, дальше ' + NEXT[i] : 'Пост готов, это последняя остановка');
+      go.textContent = hintText(i);
       go.classList.toggle('end', i === 5);
       center();
+      if (calm || first || !sheet.animate) return;
+      /* Высота и отступ меняются с одной кривой, поэтому лист растёт из центра.
+         Старый лист лежит поверх нового и растворяется: общий текст при этом не мигает */
+      var size = [{ height: h0 + 'px' }, { height: sheet.offsetHeight + 'px' }];
+      old.classList.add('leaving');
+      slot.prepend(old);
+      moves = [
+        sheet.animate(size, MOVE), old.animate(size, MOVE),
+        stage.animate([{ top: top0 }, { top: stage.style.top }], MOVE),
+        old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: apart ? 130 : 260, easing: 'ease-out', fill: 'forwards' }),
+        go.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 })
+      ];
+      if (apart) moves.push(sheet.querySelector('.sheet-body').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 110, easing: 'ease-out', fill: 'backwards' }));
+      moves[0].onfinish = function () { old.remove(); };
     }
-    /* Лист держится по центру экрана. Если окно ниже листа, он ужимается */
-    function center() {
-      stage.classList.remove('tight');
-      if (stage.offsetHeight > innerHeight - 24) stage.classList.add('tight');
-      stage.style.top = Math.max(12, (innerHeight - stage.offsetHeight) / 2) + 'px';
+    /* Лист держится по центру экрана */
+    function center() { stage.style.top = Math.max(12, (innerHeight - stage.offsetHeight) / 2) + 'px'; }
+    /* Если хоть одно состояние выше окна, ужимаются все шесть: иначе шрифт прыгал бы между остановками.
+       Подсказка под листом держит место под самую длинную строку */
+    function fit() {
+      var keep = [].slice.call(slot.childNodes), text = go.textContent, tall = 0, line = 0;
+      stage.classList.remove('tight'); go.style.minHeight = '';
+      each(stops, function (s, i) {
+        slot.replaceChildren(copy(i)); go.textContent = hintText(i);
+        tall = Math.max(tall, stage.offsetHeight);
+      });
+      stage.classList.toggle('tight', tall > innerHeight - 24);
+      each(stops, function (s, i) { go.textContent = hintText(i); line = Math.max(line, go.offsetHeight); });
+      go.style.minHeight = line + 'px';
+      go.textContent = text; slot.replaceChildren.apply(slot, keep);
+      center();
     }
-    addEventListener('resize', center);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(center);
+    addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     each(rail, function (r, k) {
       r.addEventListener('click', function (e) {
         e.preventDefault();
@@ -258,7 +292,7 @@ SOFTWARE.
       });
     });
     redraw = function () { if (now === 4) show(4, true); };
-    show(0);
+    show(0); fit();
     var io = new IntersectionObserver(function () {
       var line = innerHeight * .5, best = 0;
       each(stops, function (s, i) { if (s.getBoundingClientRect().top <= line) best = i; });

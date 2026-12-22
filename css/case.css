@@ -113,6 +113,12 @@
 .case-end .next { margin-top: var(--space-xl); }
 .case-end .t-headline-lg { max-width: 760px; margin-bottom: var(--space-lg); }
 .next { font-weight: 600; }
+.next-label { margin-top: var(--space-2xl); color: var(--color-on-surface-muted); font-size: 15px; }
+.case-end .next-go { margin: 6px 0 0; }
+.points.brief { margin-top: 0; }
+.points.brief div:first-child { padding-top: 0; border-top: 0; }
+/* Ссылка внутри мелкого текста видна не только цветом */
+.case .hint a, .case .more a { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 959px) {
   .case-hero { display: block; }

@@ -7,6 +7,7 @@
 <meta name="description" content="Halfword исправляет промахи по клавишам, пропущенные пробелы и чужую раскладку в любой программе Windows. Без интернета, на обычном ноутбуке. Открытый код.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://kolganovr.github.io/halfword.html">
 <meta property="og:url" content="https://kolganovr.github.io/halfword.html">
 <meta property="og:title" content="Halfword: печатайте не глядя. Роман Колганов">
 <meta property="og:description" content="Halfword исправляет промахи по клавишам, пропущенные пробелы и чужую раскладку в любой программе Windows. Без интернета, на обычном ноутбуке. Открытый код.">
@@ -17,8 +18,8 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/site.css?v=5">
-<link rel="stylesheet" href="css/case.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/case.css?v=3">
 <link rel="stylesheet" href="css/halfword.css?v=8">
 <script>document.documentElement.className = 'js'</script>
 <script src="js/halfword.js?v=6" defer></script>
@@ -68,17 +69,25 @@
     <p class="stage-note">Демо: так должна вести себя готовая программа. Фраза заготовлена, правильный ответ известен заранее, поэтому исправление безошибочное. Нажатия остаются на&nbsp;странице и&nbsp;никуда не&nbsp;отправляются. <a href="#state">Что&nbsp;программа умеет сейчас</a></p>
   </section>
 
+  <section class="section section-side" aria-labelledby="h-brief">
+    <h2 class="t-headline-sm" id="h-brief">Коротко</h2>
+    <dl class="points brief read">
+      <div><dt>Задача</dt><dd>Телефон исправляет промахи сам. На&nbsp;компьютере человек останавливается, стирает и&nbsp;набирает заново.</dd></div>
+      <div><dt>Решение</dt><dd>Программа для&nbsp;Windows чинит раскладку и&nbsp;опечатки, а&nbsp;слова подсказывает по&nbsp;Tab. Всё считается на&nbsp;ноутбуке, без&nbsp;интернета и&nbsp;видеокарты.</dd></div>
+      <div><dt>Моя роль</dt><dd>Решил, каким должен быть продукт, ставил задачи, выбирал решения по&nbsp;замерам и&nbsp;проверял результат. Код почти целиком пишет <span class="nb">AI-ассистент</span> Claude.</dd></div>
+      <div><dt>Результат</dt><dd>На&nbsp;живом наборе верно исправлено 69&nbsp;опечаток из&nbsp;96, ни&nbsp;одно правильное слово не&nbsp;испорчено. Подсказки на&nbsp;стенде экономят 11-16% нажатий. Разорванные пробелом слова и&nbsp;ошибки по&nbsp;смыслу фразы ещё доделываю.</dd></div>
+    </dl>
+  </section>
+
   <section class="section section-side" aria-labelledby="h-simple">
     <h2 class="t-headline-sm" id="h-simple">Простыми словами</h2>
     <div class="read">
       <p class="say">Телефон давно исправляет промахи сам. На&nbsp;компьютере ошибку обычно чинит человек: остановился, стёр, набрал заново</p>
       <p>Halfword делает то&nbsp;же&nbsp;для&nbsp;обычной клавиатуры, в&nbsp;мессенджере, почте, браузере и&nbsp;Word. Попали по&nbsp;соседней клавише или&nbsp;забыли переключить язык, а&nbsp;слово поправится, как&nbsp;только вы&nbsp;поставите пробел. Если программа ошиблась, Backspace вернёт то, что&nbsp;было набрано.</p>
       <p>Всё считается на&nbsp;самом ноутбуке, без&nbsp;видеокарты. Текст не&nbsp;уходит в&nbsp;интернет: в&nbsp;сеть программа ходит только за&nbsp;обновлениями.</p>
-      <p class="say2">Что&nbsp;сделал я</p>
-      <p>Решил, каким должен быть продукт, ставил задачи, выбирал решения по&nbsp;замерам и&nbsp;проверял их&nbsp;на&nbsp;своём наборе. Код почти целиком пишет AI-ассистент Claude. Моя часть в&nbsp;том, что&nbsp;именно он&nbsp;пишет и&nbsp;почему результату можно верить.</p>
     </div>
     <figure class="hw-video demo-video">
-      <video src="video/halfword.mp4" poster="img/halfword_poster.jpg" width="1548" height="1162" muted loop playsinline controls preload="none" aria-label="Человек печатает текст на русском и английском вперемешку. Раскладка меняется сама, слова дописываются по Tab"></video>
+      <video src="video/halfword.mp4" poster="img/halfword_poster.webp" width="1548" height="1162" muted loop playsinline controls preload="none" aria-label="Человек печатает текст на русском и английском вперемешку. Раскладка меняется сама, слова дописываются по Tab"></video>
       <button class="demo-toggle" type="button" hidden>Пауза</button>
       <figcaption>Подсказки и&nbsp;смена раскладки. Сцена нарисована кодом, а&nbsp;подсказки в&nbsp;ней взяты из&nbsp;прогона настоящего движка. Текст подобран удачный: 97&nbsp;нажатий вместо 158. В&nbsp;среднем на&nbsp;стенде подсказки экономят 11-16%</figcaption>
     </figure>
@@ -286,6 +295,8 @@
         <a class="btn btn-secondary" href="https://github.com/kolganovr/halfword">Код на&nbsp;GitHub</a>
       </div>
     </div>
+    <p class="next-label">Следующий проект</p>
+    <p class="next-go t-headline-lg"><a href="smm.html">SMM-агент</a></p>
     <p class="next"><a href="./#projects">Все проекты</a></p>
     <p class="hint licenses">Данные модели на&nbsp;этой странице: счётчики слов из&nbsp;<a href="https://tatoeba.org">Tatoeba</a> (CC BY 2.0&nbsp;FR) и&nbsp;<a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-2">FineWeb-2</a> (ODC-By 1.0), частоты слов из&nbsp;<a href="https://github.com/rspeer/wordfreq">wordfreq</a> (CC BY-SA 4.0)</p>
   </section>

@@ -234,7 +234,9 @@ body:not(.staged) .path-side { display: none; }
   .staged .stop { scroll-margin-top: 24px; }
   .staged .stop .sheet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); border: 0; margin: 0; }
   .staged .stop { position: relative; }
-  .stage .sheet { margin: 0; min-height: 440px; }
+  .stage-in { position: relative; }
+  .stage .sheet { margin: 0; min-height: 440px; overflow: hidden; }
+  .stage .leaving { position: absolute; inset: 0 0 auto; z-index: 1; }
   .stage .sheet-body { font-size: 22px; line-height: 1.4; }
   .stage .reply, .stage .changed { font-size: 18px; }
   /* Низкое окно: лист целиком помещается на экран */

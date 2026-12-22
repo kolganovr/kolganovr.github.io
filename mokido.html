@@ -7,6 +7,7 @@
 <meta name="description" content="Mokido даёт AI-агенту рисовать в открытом файле Figma и проверять себя по скриншоту. Открытый код, npm, официальный каталог MCP.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://kolganovr.github.io/mokido.html">
 <meta property="og:url" content="https://kolganovr.github.io/mokido.html">
 <meta property="og:title" content="Mokido: сломайте макет, агент починит. Роман Колганов">
 <meta property="og:description" content="Mokido даёт AI-агенту рисовать в открытом файле Figma и проверять себя по скриншоту. Открытый код, npm, официальный каталог MCP.">
@@ -17,8 +18,8 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/site.css?v=5">
-<link rel="stylesheet" href="css/case.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/case.css?v=3">
 <link rel="stylesheet" href="css/mokido.css?v=5">
 <script>document.documentElement.className = 'js'</script>
 <script src="js/case.js?v=2" defer></script>
@@ -72,17 +73,25 @@
     <p class="mk-note">Демо: нейросети на&nbsp;странице нет. Отличия настоящие, их&nbsp;считает код по&nbsp;известному эталону. В&nbsp;работе эталоном служит соседний экран или&nbsp;просьба человека, а&nbsp;решает модель</p>
   </section>
 
+  <section class="section section-side" aria-labelledby="h-brief">
+    <h2 class="t-headline-sm" id="h-brief">Коротко</h2>
+    <dl class="points brief read">
+      <div><dt>Задача</dt><dd>AI-агенты хорошо пишут код, но&nbsp;в&nbsp;Figma не&nbsp;могут ни&nbsp;рисовать, ни&nbsp;посмотреть на&nbsp;результат.</dd></div>
+      <div><dt>Решение</dt><dd>MCP-сервер и&nbsp;плагин. Агент рисует в&nbsp;открытом файле Figma и&nbsp;проверяет себя по&nbsp;скриншоту. Работает на&nbsp;бесплатном тарифе.</dd></div>
+      <div><dt>Моя роль</dt><dd>Решил, каким должен быть инструмент, ставил задачи, выбирал решения по&nbsp;замерам и&nbsp;проверял результат. Код почти целиком пишет <span class="nb">AI-ассистент</span> Claude.</dd></div>
+      <div><dt>Результат</dt><dd>На&nbsp;моём стенде в&nbsp;октябре агент стал решать все задачи: 23&nbsp;прогона из&nbsp;23, было 15&nbsp;из&nbsp;17. Вызовов модели вдвое меньше. Код открыт, пакет есть в&nbsp;npm и&nbsp;официальном каталоге MCP.</dd></div>
+    </dl>
+  </section>
+
   <section class="section section-side" aria-labelledby="h-simple">
     <h2 class="t-headline-sm" id="h-simple">Простыми словами</h2>
     <div class="read">
       <p class="say">В&nbsp;Figma дизайнеры рисуют сайты и&nbsp;приложения. <span class="nw">AI-агенты</span> вроде Claude хорошо пишут код, но&nbsp;в&nbsp;Figma у&nbsp;них нет ни&nbsp;рук, ни&nbsp;глаз</p>
       <p>Mokido даёт и&nbsp;то&nbsp;и&nbsp;другое. Агент подключается к&nbsp;открытому файлу, понимает, что&nbsp;в&nbsp;нём нарисовано, рисует новое или&nbsp;правит старое. В&nbsp;любой момент он&nbsp;может попросить скриншот и&nbsp;посмотреть на&nbsp;результат, как&nbsp;человек на&nbsp;экран. Так он&nbsp;сам замечает, что&nbsp;текст вылез за&nbsp;кнопку или&nbsp;элементы наехали друг на&nbsp;друга.</p>
       <p>Работает на&nbsp;бесплатном тарифе Figma, и&nbsp;лимитов со&nbsp;стороны Figma нет: плагин работает прямо в&nbsp;открытом файле. Официальный сервер Figma пишет в&nbsp;макет только на&nbsp;платных тарифах.</p>
-      <p class="say2">Что&nbsp;сделал я</p>
-      <p>Решил, каким должен быть инструмент, ставил задачи, выбирал решения по&nbsp;замерам и&nbsp;проверял их&nbsp;на&nbsp;своих макетах. Код почти целиком пишет <span class="nw">AI-ассистент</span> Claude. Моя часть в&nbsp;том, что&nbsp;именно он&nbsp;пишет и&nbsp;почему результату можно верить.</p>
     </div>
     <figure class="mk-video demo-video">
-      <video src="video/mokido.mp4" poster="img/mokido.jpg" width="1548" height="1162" muted loop playsinline controls preload="none" aria-label="Человек просит собрать первый экран лендинга. AI-агент рисует его в Figma, делает скриншот, замечает разорванное слово в заголовке и сам исправляет"></video>
+      <video src="video/mokido.mp4" poster="img/mokido.webp" width="1548" height="1162" muted loop playsinline controls preload="none" aria-label="Человек просит собрать первый экран лендинга. AI-агент рисует его в Figma, делает скриншот, замечает разорванное слово в заголовке и сам исправляет"></video>
       <button class="demo-toggle" type="button" hidden>Пауза</button>
       <figcaption>То&nbsp;же&nbsp;на&nbsp;настоящей задаче: агент собрал экран, увидел на&nbsp;скриншоте разорванное слово в&nbsp;заголовке и&nbsp;исправил его сам. 38 секунд от&nbsp;просьбы до&nbsp;готового экрана. Сцена нарисована кодом по&nbsp;логу съёмки</figcaption>
     </figure>
@@ -253,6 +262,8 @@
         <a class="btn btn-secondary" href="https://github.com/kolganovr/mokido">Код на&nbsp;GitHub</a>
       </div>
     </div>
+    <p class="next-label">Следующий проект</p>
+    <p class="next-go t-headline-lg"><a href="halfword.html">Halfword</a></p>
     <p class="next"><a href="./#projects">Все проекты</a></p>
   </section>
 </main>

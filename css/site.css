@@ -97,7 +97,7 @@ main { overflow-x: clip; }
 .demo-toggle:hover { background: var(--color-primary); color: var(--color-on-primary); }
 
 /* Чат SMM-агента: вид переписки в Telegram */
-.chat { --tg-bg: #DFE6EC; --tg-mine: #E3F7D2; --tg-time: #8C99A5; --tg-btn: #2F7FD0;
+.chat { --tg-bg: #DFE6EC; --tg-mine: #E3F7D2; --tg-time: #5B6873; --tg-btn: #2370BE;
   display: flex; flex-direction: column; height: 580px; background: var(--tg-bg); font-size: 15px; line-height: 1.4; }
 .chat-head { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
 .chat-ava { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--tg-btn); color: #fff; font: 600 15px/1 var(--type-body-md-family); }
@@ -119,7 +119,7 @@ main { overflow-x: clip; }
 .msg.tail { border-bottom-left-radius: 0; }
 .msg.tail::after { content: ""; position: absolute; left: -8px; bottom: 0; width: 9px; height: 16px; background: inherit; clip-path: path("M9 0 V16 H0 C5 14 8 10 9 4 Z"); }
 .msg.mine { align-self: flex-end; background: var(--tg-mine); }
-.msg.mine .msg-time { color: #5D9E52; }
+.msg.mine .msg-time { color: #3A7431; }
 .msg.mine.tail { border-bottom-left-radius: 14px; border-bottom-right-radius: 0; }
 .msg.mine.tail::after { left: auto; right: -8px; clip-path: path("M0 0 V16 H9 C4 14 1 10 0 4 Z"); }
 .msg mark { background: none; color: var(--color-primary); font-weight: 600; }
