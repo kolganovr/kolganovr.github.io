@@ -1,0 +1,18 @@
+/* Страница 404: три цифры как слои макета. Общее в site.css */
+.digits { position: relative; display: flex; width: fit-content; font-size: min(42vw, 40svh, 320px); line-height: .8; letter-spacing: 0; }
+.dg { position: relative; display: block; padding: .06em .02em; user-select: none; -webkit-user-select: none; }
+.js .dg { cursor: grab; touch-action: pan-y; }
+.js .dg.drag { cursor: grabbing; z-index: 2; }
+.dg.on::before { content: ''; position: absolute; inset: 0; border: 1.5px solid var(--color-primary); pointer-events: none; }
+/* Четыре ручки рамки одним слоем: квадрат с синим краем в каждом углу */
+.dg.on::after { content: ''; position: absolute; inset: -4px; pointer-events: none;
+  --k: linear-gradient(var(--color-surface), var(--color-surface)); --e: linear-gradient(var(--color-primary), var(--color-primary));
+  background: var(--k) 1.5px 1.5px / 6px 6px, var(--k) calc(100% - 1.5px) 1.5px / 6px 6px, var(--k) 1.5px calc(100% - 1.5px) / 6px 6px, var(--k) calc(100% - 1.5px) calc(100% - 1.5px) / 6px 6px, var(--e) 0 0 / 9px 9px, var(--e) 100% 0 / 9px 9px, var(--e) 0 100% / 9px 9px, var(--e) 100% 100% / 9px 9px; background-repeat: no-repeat; }
+.digits .agent { top: calc(100% + 8px); left: 62%; font: 400 16px/1.3 var(--type-body-md-family); letter-spacing: 0; z-index: 3; }
+.nf .hero-lead { margin-top: 64px; min-height: 2.9em; }
+.nf-links { padding-top: var(--space-lg); gap: var(--space-sm) var(--space-md); }
+.nf-links span { font-weight: 400; color: var(--color-on-surface-muted); }
+.nf-links a { color: var(--color-primary); text-decoration: none; }
+.nf-links a:hover { color: var(--color-primary-hover); text-decoration: underline; text-underline-offset: 4px; }
+#path { font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 767px) { .nf .hero-lead { min-height: 5.8em; } }
