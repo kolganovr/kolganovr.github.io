@@ -5,10 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Роман Колганов, AI-инженер</title>
 <meta name="description" content="Делаю AI-агентов и инструменты для них: Telegram-бот для соцсетей, Mokido для Figma, Halfword для набора текста без интернета.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://kolganovr.github.io/">
+<meta property="og:title" content="Роман Колганов, AI-инженер">
+<meta property="og:description" content="Делаю AI-агентов и инструменты для них: Telegram-бот для соцсетей, Mokido для Figma, Halfword для набора текста без интернета.">
+<meta property="og:image" content="https://kolganovr.github.io/img/og_index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=5">
 <script>
 /* Класс ставится до первой отрисовки, чтобы готовый экран не мигнул перед сценой.
    Без JS, при reduced-motion, по ссылке на секцию и при возврате "назад" сразу виден финал. */
@@ -69,7 +78,7 @@
     <h2 class="t-headline-sm" id="h-projects">Проекты</h2>
       <article class="project">
         <header class="project-head">
-          <p class="project-type t-body-sm">Коммерческий проект, работает у заказчика</p>
+          <p class="project-type t-body-sm">Коммерческий проект, в&nbsp;проде</p>
           <h3 class="t-headline-md">SMM-агент для образовательного центра</h3>
         </header>
         <div class="demo chat" id="chat">
@@ -79,11 +88,12 @@
           </div>        </div>
         <div class="project-text">
           <p class="t-body-lg">Telegram-бот составляет план постов на месяц, пишет тексты под три соцсети и рисует обложки. Человек утверждает каждый шаг, а его правки бот запоминает как правила.</p>
+          <p class="try t-body-sm">Внутри можно самому убрать штампы из&nbsp;черновика и&nbsp;провести пост до&nbsp;обложки</p>
+          <a class="btn btn-primary try-go" href="smm.html">Подробнее о&nbsp;проекте</a>
           <dl class="facts">
             <div><dt>Проверка</dt><dd>552 автотеста, покрытие веток 96,6%</dd></div>
             <div><dt>Стек</dt><dd>n8n, Python, Gemini, Playwright</dd></div>
           </dl>
-          <p class="links"><span class="soon">Подробнее о проекте <small>скоро</small></span></p>
         </div>
       </article>
       <article class="project">
@@ -93,15 +103,17 @@
         </header>
         <div class="demo demo-video">
           <video src="video/mokido.mp4" poster="img/mokido.jpg" width="1548" height="1162" muted loop playsinline controls preload="none" aria-label="Человек просит собрать первый экран лендинга. AI-агент рисует его в Figma, делает скриншот, замечает разорванное слово в заголовке и сам исправляет. 38 секунд от просьбы до готового экрана"></video>
-          <button class="demo-toggle" type="button" hidden>Пауза</button>
+          <div class="demo-bar"><p>Сцена нарисована кодом по&nbsp;логу съёмки</p><button class="demo-toggle" type="button" hidden>Пауза</button></div>
         </div>
         <div class="project-text">
           <p class="t-body-lg">Даёт AI-агенту рисовать в открытом файле Figma и проверять себя по скриншоту. Работает на бесплатном тарифе.</p>
+          <p class="try t-body-sm">Внутри можно самому сломать макет и&nbsp;посмотреть, как&nbsp;агент его починит</p>
+          <a class="btn btn-primary try-go" href="mokido.html">Подробнее о&nbsp;проекте</a>
           <dl class="facts">
             <div><dt>Проверка</dt><dd>На своём стенде в октябре агент стал тратить вдвое меньше вызовов модели</dd></div>
             <div><dt>Стек</dt><dd>Node.js, MCP, Figma Plugin API, WebSocket</dd></div>
           </dl>
-          <p class="links"><a href="mokido.html">Подробнее о проекте</a><a href="https://github.com/kolganovr/mokido">GitHub</a><a href="https://www.npmjs.com/package/mokido">npm</a></p>
+          <p class="links"><a href="https://github.com/kolganovr/mokido">GitHub</a><a href="https://www.npmjs.com/package/mokido">npm</a></p>
         </div>
       </article>
       <article class="project">
@@ -111,15 +123,17 @@
         </header>
         <div class="demo demo-video">
           <video src="video/halfword.mp4" poster="img/halfword_poster.jpg" width="1548" height="1162" muted loop playsinline controls preload="none" aria-label="Человек печатает русский текст с английскими словами и не переключает язык: Halfword меняет раскладку сам и по Tab дописывает слова. 97 нажатий вместо 158"></video>
-          <button class="demo-toggle" type="button" hidden>Пауза</button>
+          <div class="demo-bar"><p>Текст подобран удачный: 97&nbsp;нажатий вместо 158. Средняя экономия меньше, 11-16%</p><button class="demo-toggle" type="button" hidden>Пауза</button></div>
         </div>
         <div class="project-text">
           <p class="t-body-lg">Подсказывает слова в любой программе Windows, как клавиатура телефона. Работает без интернета на слабом ноутбуке.</p>
+          <p class="try t-body-sm">Внутри есть демо: печатайте с&nbsp;ошибками, а&nbsp;текст исправится сам</p>
+          <a class="btn btn-primary try-go" href="halfword.html">Подробнее о&nbsp;проекте</a>
           <dl class="facts">
-            <div><dt>Проверка</dt><dd>Экономит 11-16% нажатий на тестовых текстах</dd></div>
+            <div><dt>Проверка</dt><dd>В среднем экономит 11-16% нажатий на тестовых текстах</dd></div>
             <div><dt>Стек</dt><dd>Python, Rust, llama.cpp, LightGBM</dd></div>
           </dl>
-          <p class="links"><span class="soon">Подробнее о проекте <small>скоро</small></span><a href="https://github.com/kolganovr/halfword">GitHub</a><a href="https://kolganovr.github.io/halfword/">Демо в браузере</a></p>
+          <p class="links"><a href="https://github.com/kolganovr/halfword">GitHub</a><a href="https://kolganovr.github.io/halfword/">Демо в браузере</a></p>
         </div>
       </article>
   </section>

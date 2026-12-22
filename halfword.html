@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halfword: печатайте не глядя. Роман Колганов</title>
+<meta name="description" content="Halfword исправляет промахи по клавишам, пропущенные пробелы и чужую раскладку в любой программе Windows. Без интернета, на обычном ноутбуке. Открытый код.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://kolganovr.github.io/halfword.html">
+<meta property="og:title" content="Halfword: печатайте не глядя. Роман Колганов">
+<meta property="og:description" content="Halfword исправляет промахи по клавишам, пропущенные пробелы и чужую раскладку в любой программе Windows. Без интернета, на обычном ноутбуке. Открытый код.">
+<meta property="og:image" content="https://kolganovr.github.io/img/og_halfword.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/case.css?v=2">
+<link rel="stylesheet" href="css/halfword.css?v=8">
+<script>document.documentElement.className = 'js'</script>
+<script src="js/halfword.js?v=6" defer></script>
+</head>
+<body class="case hw">
+<header class="top">
+  <a class="top-name" href="./">Роман Колганов</a>
+  <nav class="top-nav" aria-label="Разделы">
+    <a href="./#projects">Проекты</a>
+    <a href="./#about">Обо мне</a>
+    <a href="./#stack">Стек</a>
+    <a href="./#contacts">Контакты</a>
+    <a href="https://github.com/kolganovr">GitHub</a>
+  </nav>
+  <a class="btn btn-secondary btn-small top-cv" href="Kolganov_Roman_AI_engineer_RU.pdf">Резюме (PDF)</a>
+</header>
+
+<main>
+  <section class="hw-hero">
+    <a class="back" href="./#projects">Все проекты</a>
+    <p class="hw-name"><b>Halfword</b><span>Программа для&nbsp;Windows, открытый код (MIT)</span></p>
+    <h1 class="t-display" id="title">Печатайте не&nbsp;глядя</h1>
+    <p class="hw-lead">Halfword чинит текст за&nbsp;вами: промахи по&nbsp;клавишам, пропущенные пробелы, забытую раскладку. В&nbsp;обычных окнах Windows и&nbsp;без&nbsp;интернета</p>
+
+    <div class="stage" id="stage">
+      <div class="stage-top">
+        <p class="task js-only"><b>Печатайте поверх серой фразы.</b> <span class="task-more">Быстро, не&nbsp;глядя и&nbsp;с&nbsp;ошибками</span></p>
+        <p class="stage-btns">
+          <button type="button" class="lnk" id="auto">Набрать за&nbsp;меня</button>
+          <button type="button" class="lnk" id="next">Другая фраза</button>
+        </p>
+      </div>
+      <div class="out" id="out"><span class="out-size" aria-hidden="true">увидимся завтра у&nbsp;входа в&nbsp;шесть</span><span class="out-live"><span class="w">увидимся завтра у&nbsp;входа в&nbsp;шесть</span></span></div>
+      <textarea class="sink" id="sink" rows="1" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Наберите фразу с ошибками. Backspace сразу после исправления возвращает набранное" aria-describedby="target say"></textarea>
+      <div class="tip" id="tip">
+        <p class="stage-say" id="say" role="status">Набрано в&nbsp;чужой раскладке, получилась обычная фраза</p>
+        <p class="tip-btns" id="tip-btns" hidden>
+          <button type="button" class="tip-go" id="own-go">Попробовать&nbsp;<span class="task-more">свой текст&nbsp;</span>ниже</button>
+          <button type="button" class="lnk" id="wipe">Стереть</button>
+          <button type="button" class="lnk" id="try">Попробовать самому</button>
+        </p>
+      </div>
+      <span class="hw-sr" id="target">увидимся завтра у&nbsp;входа в&nbsp;шесть</span>
+      <p class="raw"><span class="raw-cap">Нажатия<span class="task-more"> как&nbsp;есть</span></span> <span class="raw-keys" id="raw">edblbvcz pfdnhf e d[jlf d itcnm</span></p>
+      <div class="kbd" id="kbd" aria-hidden="true"></div>
+    </div>
+    <p class="stage-note">Демо: так должна вести себя готовая программа. Фраза заготовлена, правильный ответ известен заранее, поэтому исправление безошибочное. Нажатия остаются на&nbsp;странице и&nbsp;никуда не&nbsp;отправляются. <a href="#state">Что&nbsp;программа умеет сейчас</a></p>
+  </section>
+
+  <section class="section section-side" aria-labelledby="h-simple">
+    <h2 class="t-headline-sm" id="h-simple">Простыми словами</h2>
+    <div class="read">
+      <p class="say">Телефон давно исправляет промахи сам. На&nbsp;компьютере ошибку обычно чинит человек: остановился, стёр, набрал заново</p>
+      <p>Halfword делает то&nbsp;же&nbsp;для&nbsp;обычной клавиатуры, в&nbsp;мессенджере, почте, браузере и&nbsp;Word. Попали по&nbsp;соседней клавише или&nbsp;забыли переключить язык, а&nbsp;слово поправится, как&nbsp;только вы&nbsp;поставите пробел. Если программа ошиблась, Backspace вернёт то, что&nbsp;было набрано.</p>
+      <p>Всё считается на&nbsp;самом ноутбуке, без&nbsp;видеокарты. Текст не&nbsp;уходит в&nbsp;интернет: в&nbsp;сеть программа ходит только за&nbsp;обновлениями.</p>
+      <p class="say2">Что&nbsp;сделал я</p>
+      <p>Решил, каким должен быть продукт, ставил задачи, выбирал решения по&nbsp;замерам и&nbsp;проверял их&nbsp;на&nbsp;своём наборе. Код почти целиком пишет AI-ассистент Claude. Моя часть в&nbsp;том, что&nbsp;именно он&nbsp;пишет и&nbsp;почему результату можно верить.</p>
+    </div>
+    <figure class="hw-video demo-video">
+      <video src="video/halfword.mp4" poster="img/halfword_poster.jpg" width="1548" height="1162" muted loop playsinline controls preload="none" aria-label="Человек печатает текст на русском и английском вперемешку. Раскладка меняется сама, слова дописываются по Tab"></video>
+      <button class="demo-toggle" type="button" hidden>Пауза</button>
+      <figcaption>Подсказки и&nbsp;смена раскладки. Сцена нарисована кодом, а&nbsp;подсказки в&nbsp;ней взяты из&nbsp;прогона настоящего движка. Текст подобран удачный: 97&nbsp;нажатий вместо 158. В&nbsp;среднем на&nbsp;стенде подсказки экономят 11-16%</figcaption>
+    </figure>
+  </section>
+
+  <!-- Состояние проекта. Всё, что меняется вместе с версией программы, собрано в этом разделе:
+       фраза о статусе, списки, живой замер и таблица стенда. Скрипт берёт числа из таблицы. -->
+  <section class="section section-side" id="state" aria-labelledby="h-state">
+    <h2 class="t-headline-sm" id="h-state">Что&nbsp;уже работает</h2>
+    <div class="read">
+      <p class="say">Раскладку, опечатки и&nbsp;часть склеенных слов программа исправляет уже сейчас. Разорванные пробелом слова и&nbsp;ошибки, которые видно только по&nbsp;всей фразе, я&nbsp;доделываю</p>
+      <p>На&nbsp;живом наборе вслепую вышло так: два прогона одного текста, 96&nbsp;опечаток, 69&nbsp;исправлено верно. Это 72%, и&nbsp;ни&nbsp;одно правильное слово программа не&nbsp;испортила. Из&nbsp;оставшихся 27 в&nbsp;9&nbsp;случаях она заменила опечатку не&nbsp;на&nbsp;то&nbsp;слово, а&nbsp;18&nbsp;оставила как&nbsp;есть. Часть таких ошибок видна только по&nbsp;смыслу фразы. Исправление опечаток пока включается в&nbsp;настройках, а&nbsp;раскладка по&nbsp;умолчанию только предлагает замену.</p>
+      <p class="say2">Чтобы не&nbsp;проверять каждую правку руками, у&nbsp;меня есть стенд, который печатает мимо</p>
+      <p>Он&nbsp;берёт открытые тексты и&nbsp;сдвигает каждое касание в&nbsp;случайную сторону, а&nbsp;ещё глотает буквы и&nbsp;пробелы. Потом текст чинит программа, и&nbsp;стенд считает верные слова. Потяните ползунок: это тот же&nbsp;способ портить текст.</p>
+    </div>
+    <div class="noise" id="noise">
+      <div class="noise-ctl" id="noise-ctl" hidden>
+        <label for="sigma">Насколько мимо попадают пальцы</label>
+        <input type="range" id="sigma" min="0" max="34" step="1" value="24" aria-describedby="noise-say">
+        <div class="noise-marks" aria-label="Уровни стенда">
+          <button type="button" data-s="0" style="--x:0">точно</button><button type="button" data-s="20" style="--x:20">слегка</button><button type="button" data-s="24" style="--x:24">средне</button><button type="button" data-s="28" style="--x:28">сильно</button>
+        </div>
+        <p class="noise-key">На&nbsp;рисунке 90&nbsp;касаний, все целились в&nbsp;"п". Синие попали на&nbsp;чужую клавишу</p>
+      </div>
+      <svg class="cloud" id="cloud" viewBox="0 0 300 200" aria-hidden="true"></svg>
+      <p class="noise-text" id="noise-text">Сегодня после обеда приедет курьер, встреть его пожалуйста у входа и забери коробку. Внутри новая лампа для кухни и книги, которые мы заказали ещё в прошлом месяце.</p>
+      <p class="noise-say" id="noise-say" aria-live="off"></p>
+      <table class="noise-table">
+        <caption>Сколько слов в&nbsp;тексте верные. Стенд, 21&nbsp;декабря: открытый корпус, 1500&nbsp;предложений на&nbsp;прогон, среднее двух прогонов. После исправления прогоны расходятся не&nbsp;больше чем&nbsp;на&nbsp;0,3&nbsp;п.п.</caption>
+        <thead><tr><th scope="col">Пальцы попадают мимо</th><th scope="col">Как&nbsp;набрано</th><th scope="col">После Halfword</th></tr></thead>
+        <tbody>
+          <tr data-s="20"><th scope="row">слегка</th><td>77%</td><td>94%</td></tr>
+          <tr data-s="24"><th scope="row">средне</th><td>60%</td><td>86%</td></tr>
+          <tr data-s="28"><th scope="row">сильно</th><td>42%</td><td>74%</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">Правильные слова программа портит примерно в&nbsp;0,2&nbsp;случая на&nbsp;тысячу. Порчу на&nbsp;этой странице считает ваш браузер, числа в&nbsp;таблице измерены на&nbsp;программе</p>
+    </div>
+  </section>
+  <!-- Конец раздела о состоянии проекта -->
+
+  <section class="section section-side" aria-labelledby="h-hard">
+    <h2 class="t-headline-sm" id="h-hard">Главная трудность</h2>
+    <div class="read">
+      <p class="say">Угадать слово несложно. Трудно не&nbsp;испортить то, что&nbsp;человек написал правильно</p>
+      <p>Опечатку вы&nbsp;хотя бы&nbsp;заметите. А&nbsp;верное слово, которое программа тихо заменила на&nbsp;другое, легко отправить не&nbsp;глядя. Поэтому у&nbsp;каждого варианта есть цена: чем&nbsp;реже люди так ошибаются, тем он&nbsp;дороже. Из&nbsp;вероятности слова в&nbsp;этой фразе программа вычитает цену и&nbsp;меняет слово, только когда выигрыш явный.</p>
+    </div>
+    <div class="price">
+      <p class="price-cap">Цена ошибки: вместо "привет" набрано</p>
+      <ul>
+        <li style="--v:2"><b>рпивет</b><span>переставлены буквы</span><i>2,0</i></li>
+        <li style="--v:2.5"><b>првет</b><span>пропущена буква</span><i>2,5</i></li>
+        <li style="--v:3.7"><b>поивет</b><span>соседняя клавиша</span><i>3,7</i></li>
+        <li style="--v:5.9"><b>пзивет</b><span>далёкая клавиша</span><i>5,9</i></li>
+      </ul>
+      <p class="hint">Чем&nbsp;правее, тем меньше программа верит, что&nbsp;вы&nbsp;хотели написать "привет". Цены подобраны на&nbsp;половине проверочных текстов и&nbsp;проверены на&nbsp;другой половине</p>
+    </div>
+    <div class="read">
+      <p>Если два варианта почти равны, слово остаётся как&nbsp;есть. "Сказла" это "сказал" или&nbsp;"сказала"? Без&nbsp;соседей не&nbsp;понять, и&nbsp;угадывать значит бросать монетку. На&nbsp;одном из&nbsp;наборов настройка посмелее исправляла 94,0% опечаток вместо 92,9%, но&nbsp;и&nbsp;заменяла не&nbsp;на&nbsp;то&nbsp;слово в&nbsp;4,7% случаев вместо 3,4%. Я&nbsp;выбрал осторожную.</p>
+      <details class="more">
+        <summary>Ещё две трудности: скорость и&nbsp;гонка нажатий</summary>
+        <ul>
+          <li><b>Нейросеть между двумя нажатиями.</b> На&nbsp;чистом Python один шаг сети занимал 25&nbsp;мс, а&nbsp;пересчёт вероятностей по&nbsp;словарю в&nbsp;50&nbsp;тыс. слов ещё 510&nbsp;мс. Тянуть numpy ради этого стоило бы&nbsp;170&nbsp;МБ&nbsp;памяти. Сеть переехала в&nbsp;модуль на&nbsp;Rust, а&nbsp;вероятности считаются по&nbsp;4096&nbsp;самым частым словам: 0,15&nbsp;мс&nbsp;вместо примерно 2&nbsp;мс&nbsp;при&nbsp;той же&nbsp;экономии нажатий. Вся подсказка целиком укладывается в&nbsp;2,5&nbsp;мс&nbsp;у&nbsp;95% нажатий.</li>
+          <li><b>Пока программа думает, человек печатает.</b> После пробела перехватчик клавиатуры ненадолго придерживает ввод. Если отпустить всё накопленное разом, следующее исправление сотрёт уже новые буквы, и&nbsp;от&nbsp;двух коротких слов останется каша. Ошибка жила в&nbsp;окнах, которые отдают текст с&nbsp;задержкой. Теперь придержанное повторяется до&nbsp;первого пробела, и&nbsp;решение принимается заново. Я&nbsp;проверяю это симулятором: на&nbsp;30&nbsp;тысячах порядков событий испорченных было 2-8%, стало 0.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section-side" aria-labelledby="h-tab">
+    <h2 class="t-headline-sm" id="h-tab">Кто угадывает слово</h2>
+    <div class="read">
+      <p class="say">Чтобы понять промах, нужно знать, какое слово здесь вообще ждали. То&nbsp;же&nbsp;знание дописывает слово за&nbsp;вас: появилась серая подсказка, нажали Tab</p>
+      <p>Источников несколько, и&nbsp;они спорят. Чем&nbsp;увереннее источник, тем крупнее он&nbsp;говорит. Напишите своё и&nbsp;посмотрите, кто победит. Здесь уже не&nbsp;демо, а&nbsp;настоящая модель из&nbsp;проекта.</p>
+    </div>
+    <div class="lab" id="lab">
+      <div class="ed" id="ed">
+        <div class="ed-mirror" id="mirror" aria-hidden="true">на&nbsp;следующей не<span class="ghost">деле</span><kbd class="ghost-key">Tab</kbd></div>
+        <textarea id="text" rows="1" placeholder="Напишите своё" maxlength="300" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Поле с подсказками. Tab вставляет подсказку, Escape убирает её" aria-describedby="lab-say">на следующей не</textarea>
+      </div>
+      <div class="lab-bar">
+        <button type="button" class="key" id="tab" disabled><kbd>Tab</kbd><span id="tab-word">вставить "неделе"</span></button>
+        <p class="lab-count" id="count" hidden></p>
+        <div class="starts js-only" id="starts">
+          <p><span>Подскажет:</span>
+            <button type="button" class="lnk" data-t="на следующей не">на&nbsp;следующей не</button>
+            <button type="button" class="lnk" data-t="в первую оч">в&nbsp;первую оч</button>
+            <button type="button" class="lnk" data-t="с точки ">с&nbsp;точки</button></p>
+          <p><span>Промолчит:</span>
+            <button type="button" class="lnk" data-t="давай по">давай по</button>
+            <button type="button" class="lnk" data-t="спасибо за по">спасибо за&nbsp;по</button></p>
+          <p><span>Исправит раскладку:</span>
+            <button type="button" class="lnk" data-t="ghbdtn ">ghbdtn</button></p>
+        </div>
+      </div>
+      <p class="lab-say" id="lab-say" role="status">Пример посчитан моделью из&nbsp;проекта</p>
+      <div class="voices" id="voices">
+        <div class="voice"><h3>Два слова слева</h3><p><span style="--p:.944;--n:6">неделе</span><span style="--p:.005;--n:6">недели</span></p></div>
+        <div class="voice"><h3>Одно слово слева</h3><p><span style="--p:.693;--n:6">неделе</span><span style="--p:.079;--n:6">недели</span></p></div>
+        <div class="voice"><h3>Сами буквы</h3><p><span style="--p:.548;--n:2">не</span><span style="--p:.037;--n:3">нет</span><span style="--p:.022;--n:9">несколько</span></p></div>
+        <div class="voice"><h3>Словарь языка</h3><p><span style="--p:.61;--n:2">не</span><span style="--p:.056;--n:3">нет</span><span style="--p:.022;--n:4">него</span></p></div>
+      </div>
+      <p class="verdict" id="verdict"><span>Показать</span> <b>неделе</b> <i>94%</i></p>
+      <p class="hint" id="lab-why">Сами по&nbsp;себе буквы "не" чаще всего значат слово "не", но&nbsp;слова слева перевесили. Победитель явный, поэтому подсказка "неделе" видна</p>
+    </div>
+    <div class="read">
+      <details class="more">
+        <summary>Чем&nbsp;программа отличается от&nbsp;этой модели</summary>
+        <ul>
+          <li>В&nbsp;браузере работают общая модель сочетаний слов на&nbsp;открытых текстах и&nbsp;частотный словарь, голоса складываются по&nbsp;формуле. Раскладка здесь чинится по&nbsp;упрощённому правилу: слово есть в&nbsp;одном словаре и&nbsp;его нет в&nbsp;другом.</li>
+          <li>В&nbsp;программе есть ещё словарь на&nbsp;текстах самого пользователя и&nbsp;своя маленькая нейросеть (3,3&nbsp;млн параметров, обучена в&nbsp;Google Colab на&nbsp;открытых текстах). Она читает фразу дальше двух слов.</li>
+          <li>Спор там решает не&nbsp;формула, а&nbsp;отдельная модель: 150&nbsp;деревьев решений (градиентный бустинг, LightGBM). Она сравнивает до&nbsp;10&nbsp;вариантов от&nbsp;каждого источника по&nbsp;34&nbsp;признакам: вероятности, места, давность слова, длина остатка.</li>
+          <li>Когда ноутбук на&nbsp;зарядке, в&nbsp;паузе подключается языковая модель Gemma&nbsp;3&nbsp;1B и&nbsp;предлагает продолжение фразы.</li>
+          <li>Пороги показа здесь ниже, чем&nbsp;в&nbsp;программе, поэтому подсказок больше и&nbsp;ошибаются они чаще.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section-side" aria-labelledby="h-how">
+    <h2 class="t-headline-sm" id="h-how">Как&nbsp;устроено</h2>
+    <div class="read">
+      <p class="say">У&nbsp;меня между нажатиями проходит около 200&nbsp;мс. Всё важное должно успеть за&nbsp;это время</p>
+    </div>
+    <ol class="path" aria-label="Что происходит после нажатия клавиши, по времени">
+      <li style="--x:0"><b>0</b><span><strong>Нажатие</strong>Перехват клавиатуры Windows. Текст сверяется с&nbsp;тем, что&nbsp;на&nbsp;самом деле в&nbsp;поле</span></li>
+      <li style="--x:12" class="up"><b>2,5&nbsp;мс</b><span><strong>Подсказка</strong>Источники, нейросеть и&nbsp;решающая модель. Быстрее у&nbsp;95% нажатий</span></li>
+      <li style="--x:41"><b>24&nbsp;мс</b><span><strong>Исправление слова</strong>После пробела: раскладка, опечатка, склейка. Быстрее у&nbsp;95% слов</span></li>
+      <li style="--x:61" class="up"><b>120&nbsp;мс</b><span><strong>Тишина</strong>Gemma дописывает до&nbsp;4&nbsp;слов, если уверена</span></li>
+      <li style="--x:68" class="you"><b>200&nbsp;мс</b><span><strong>Следующее нажатие</strong>Обычная пауза на&nbsp;моём ноутбуке</span></li>
+      <li style="--x:82" class="up"><b>600&nbsp;мс</b><span><strong>Задумались</strong>Gemma предлагает конец предложения</span></li>
+    </ol>
+    <p class="hint path-hint">Шкала сжатая: каждый шаг вправо умножает время, а&nbsp;не&nbsp;прибавляет</p>
+    <dl class="points">
+      <div><dt>Источник правды это поле</dt><dd>Программа помнит нажатия, но&nbsp;после клика или&nbsp;смены окна перечитывает текст через UI Automation (системный интерфейс Windows для&nbsp;чтения окон).</dd></div>
+      <div><dt>Обучение отдельно</dt><dd>Личный словарь переобучается в&nbsp;отдельном процессе. Новая версия сдаёт проверку качества, хуже прежней не&nbsp;встанет, последнюю можно откатить.</dd></div>
+      <div><dt>Опечатки не&nbsp;заучиваются</dt><dd>Новое слово, похожее на&nbsp;опечатку, получает вес 0,1, пока его не&nbsp;наберут в&nbsp;три разных дня. Иначе программа начала бы&nbsp;считать ваши ошибки вашими словами.</dd></div>
+      <div><dt>Экономия памяти</dt><dd>Общая модель лежит в&nbsp;плоских массивах вместо словарей Python: 54&nbsp;МБ&nbsp;вместо 424&nbsp;МБ, подсказки совпали все.</dd></div>
+      <div><dt>Приватность</dt><dd>В&nbsp;журнал пишутся длины и&nbsp;исходы подсказок, без&nbsp;текста. В&nbsp;полях паролей программа молчит и&nbsp;ничему не&nbsp;учится.</dd></div>
+    </dl>
+  </section>
+
+  <section class="section section-side" aria-labelledby="h-dead">
+    <h2 class="t-headline-sm" id="h-dead">Кладбище идей</h2>
+    <div class="read">
+      <p class="say">Десять идей звучали разумно. Угадайте, какие пережили замер</p>
+      <p class="game-lead" id="game-lead">Каждую я&nbsp;проверял на&nbsp;стенде, часть ещё и&nbsp;по&nbsp;журналу живого набора. Числа в&nbsp;процентных пунктах (п.п.): было 84, стало 86, значит плюс 2&nbsp;п.п.</p>
+    </div>
+    <ol class="ideas" id="ideas">
+      <li data-v="0"><p class="idea">Считать цену промаха по&nbsp;точному расстоянию между клавишами</p><p class="why"><b>Отклонено.</b> Разница 0,1&nbsp;п.п. в&nbsp;обе стороны. Хватило простого деления: соседняя клавиша или&nbsp;далёкая</p></li>
+      <li data-v="1"><p class="idea">Спрашивать у&nbsp;подсказчика, какое слово здесь вероятно, и&nbsp;искать опечатку среди таких слов</p><p class="why"><b>Взято.</b> Верных слов 84,8% вместо 84,2%, неверных замен стало меньше</p></li>
+      <li data-v="0"><p class="idea">Смотреть на&nbsp;три слова назад вместо двух</p><p class="why"><b>Отклонено.</b> Экономия нажатий упала с&nbsp;24,6% до&nbsp;23,8%, а&nbsp;модель на&nbsp;диске выросла на&nbsp;37-45%. Почти все такие сочетания встречаются один-два раза</p></li>
+      <li data-v="1"><p class="idea">Прятать подсказки из&nbsp;двух букв, хотя стенд обещает от&nbsp;них 3&nbsp;п.п. экономии</p><p class="why"><b>Взято.</b> Стенд ошибался. По&nbsp;журналу из&nbsp;1469&nbsp;таких подсказок приняли 4%: дописать две буквы быстрее, чем&nbsp;заметить подсказку</p></li>
+      <li data-v="0"><p class="idea">Искать в&nbsp;длинных словах три и&nbsp;четыре ошибки сразу</p><p class="why"><b>Отклонено.</b> Плюс 0,25&nbsp;п.п., но&nbsp;36&nbsp;мс&nbsp;на&nbsp;слово при&nbsp;пороге 30</p></li>
+      <li data-v="0"><p class="idea">Согласовывать падежи и&nbsp;роды по&nbsp;морфологическому словарю</p><p class="why"><b>Отклонено.</b> Плюс 0,04-0,09&nbsp;п.п. экономии за&nbsp;25&nbsp;МБ&nbsp;памяти и&nbsp;вдвое более медленную подсказку</p></li>
+      <li data-v="1"><p class="idea">Добавить маленькую нейросеть, обученную на&nbsp;открытых текстах</p><p class="why"><b>Взято.</b> Прибавка в&nbsp;8&nbsp;проверках из&nbsp;8. На&nbsp;одной части текстов она выглядела слабой, и&nbsp;я&nbsp;чуть не&nbsp;отказался</p></li>
+      <li data-v="0"><p class="idea">Проверять на&nbsp;опечатку и&nbsp;настоящие слова, если они странно смотрятся после двух предыдущих</p><p class="why"><b>Отклонено.</b> Плюс 0,1&nbsp;п.п., зато 0,42&nbsp;испорченных слова на&nbsp;тысячу при&nbsp;пороге 0,3. Нужны соседи и&nbsp;справа</p></li>
+      <li data-v="0"><p class="idea">Держать разные словари для&nbsp;мессенджера и&nbsp;для&nbsp;рабочих программ</p><p class="why"><b>Отклонено.</b> Даже идеальная смесь дала бы&nbsp;меньше 0,3&nbsp;п.п.</p></li>
+      <li data-v="1"><p class="idea">Разрезать склеенные слова, если обе половины частые и&nbsp;подходят к&nbsp;фразе</p><p class="why"><b>Взято.</b> Верных слов 86,2% вместо 85,9%, ошибок с&nbsp;пробелом исправляется 36% вместо 30%</p></li>
+    </ol>
+    <div class="game-bar" id="game-bar" hidden>
+      <p id="score" role="status"></p>
+      <button type="button" class="lnk" id="open-all">Показать все ответы</button>
+      <button type="button" class="lnk" id="again" hidden>Сыграть ещё раз</button>
+    </div>
+    <div class="read">
+      <details class="more">
+        <summary>Как&nbsp;устроены замеры</summary>
+        <ul>
+          <li>Стенд посимвольно печатает тексты, которых модель не&nbsp;видела, и&nbsp;сравнивает результат с&nbsp;сохранённой базой. Стало хуже допуска: изменение не&nbsp;идёт в&nbsp;релиз.</li>
+          <li>Решения принимаю по&nbsp;перекрёстной проверке: тексты делятся на&nbsp;4&nbsp;части, учимся на&nbsp;трёх, проверяем на&nbsp;четвёртой, и&nbsp;так по&nbsp;очереди. Правило появилось после нейросети: на&nbsp;одной части она дала +0,27&nbsp;п.п. при&nbsp;среднем +0,46.</li>
+          <li>Для&nbsp;опечаток параметры подбираются на&nbsp;одной половине наборов, а&nbsp;решают цифры на&nbsp;другой.</li>
+          <li>В&nbsp;коде больше 600&nbsp;автотестов, на&nbsp;GitHub они идут при&nbsp;каждом коммите. Сами тесты проверены поломками: каждая из&nbsp;18&nbsp;намеренных ошибок роняет хотя бы&nbsp;один.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section-side" aria-labelledby="h-num">
+    <h2 class="t-headline-sm" id="h-num">Цифры и&nbsp;их&nbsp;границы</h2>
+    <dl class="nums">
+      <div><dt>11-16%</dt><dd><b>нажатий экономят подсказки на&nbsp;стенде.</b> 11% в&nbsp;переписке, 16% в&nbsp;сообщениях AI-ассистенту. Это потолок: стенд принимает каждую верную подсказку. Живой человек часть не&nbsp;замечает, и&nbsp;по&nbsp;моему журналу сбывается около 29% этой экономии.</dd></div>
+      <div><dt>95-98%</dt><dd><b>слов в&nbsp;чужой раскладке найдено, ложных срабатываний 0.</b> Это слова от&nbsp;трёх букв. С&nbsp;"я", "не" и&nbsp;"на" хуже: от&nbsp;36% на&nbsp;смеси языков до&nbsp;72% на&nbsp;обычных фразах.</dd></div>
+      <div><dt>2,5&nbsp;мс</dt><dd><b>на&nbsp;подсказку у&nbsp;95% нажатий.</b> Ноутбук с&nbsp;Ryzen 5&nbsp;4500U и&nbsp;8&nbsp;ГБ&nbsp;памяти, без&nbsp;видеокарты. Своя нейросеть добавляет 10,5&nbsp;МБ.</dd></div>
+    </dl>
+    <ul class="limits">
+      <li>Только Windows 10&nbsp;и&nbsp;11, установка из&nbsp;терминала, нужен Python</li>
+      <li>Подсказки проверены на&nbsp;моих текстах. У&nbsp;другого человека цифры будут другими</li>
+      <li>Не&nbsp;все программы сообщают, где&nbsp;курсор. Там подсказок не&nbsp;видно</li>
+      <li>В&nbsp;терминалах и&nbsp;редакторах кода раскладка сама не&nbsp;меняется, чтобы не&nbsp;портить команды</li>
+      <li>Gemma по&nbsp;умолчанию работает только на&nbsp;зарядке: ей&nbsp;нужен около 1&nbsp;ГБ&nbsp;памяти</li>
+    </ul>
+  </section>
+
+  <section class="section section-side" aria-labelledby="h-cstack">
+    <h2 class="t-headline-sm" id="h-cstack">Стек</h2>
+    <p class="read stack-line">Python, Rust, llama.cpp, Gemma&nbsp;3&nbsp;1B, PyTorch, LightGBM, Windows API, UI Automation, GitHub Actions</p>
+  </section>
+
+  <section class="section case-end">
+    <div>
+      <p class="t-headline-lg">Хотите обсудить проект или&nbsp;работу?</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://t.me/kolganovr">Написать в&nbsp;Telegram</a>
+        <a class="btn btn-secondary" href="https://github.com/kolganovr/halfword">Код на&nbsp;GitHub</a>
+      </div>
+    </div>
+    <p class="next"><a href="./#projects">Все проекты</a></p>
+    <p class="hint licenses">Данные модели на&nbsp;этой странице: счётчики слов из&nbsp;<a href="https://tatoeba.org">Tatoeba</a> (CC BY 2.0&nbsp;FR) и&nbsp;<a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-2">FineWeb-2</a> (ODC-By 1.0), частоты слов из&nbsp;<a href="https://github.com/rspeer/wordfreq">wordfreq</a> (CC BY-SA 4.0)</p>
+  </section>
+</main>
+</body>
+</html>
