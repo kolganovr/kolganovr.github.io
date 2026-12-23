@@ -199,3 +199,6 @@ main { overflow-x: clip; }
 .demo-bar p { padding-top: 4px; color: var(--color-on-surface-muted); font-size: 15px; line-height: 1.45; text-wrap: pretty; }
 .demo-bar .demo-toggle { position: static; flex: none; border: 1px solid var(--color-border); }
 @media (max-width: 767px) { .try { max-width: none; } .try-go { width: 100%; } }
+
+/* Строка о счётчике под последней секцией */
+.foot { width: 100%; max-width: calc(var(--content) + 2 * var(--margin)); margin-inline: auto; padding: 0 var(--margin) var(--space-lg); color: var(--color-on-surface-muted); }
